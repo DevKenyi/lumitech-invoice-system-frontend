@@ -445,7 +445,7 @@ function FoodOrderCleanupModal({ org, onDone, onCancel }) {
 }
 
 // ── Org row (All Organisations table) ─────────────────────────────────────────
-function OrgRow({ org, isOwnOrg, onSuspend, onUnsuspend, onDelete, onPlanChange, onBillingExempt, onRemoveBillingExempt, onToggleTestOrg, onToggleWhatsappDisabled, onToggleSubsidiariesEnabled, onWipeFoodOrders, onFeeSettings, onGenerateApiKey }) {
+function OrgRow({ org, isOwnOrg, onSuspend, onUnsuspend, onDelete, onPlanChange, onBillingExempt, onRemoveBillingExempt, onToggleTestOrg, onToggleWhatsappDisabled, onToggleSubsidiariesEnabled, onWipeFoodOrders, onFeeSettings, onGenerateApiKey, onGenerateCarWashApiKey }) {
   const [expanded, setExpanded] = useState(false);
   const [users, setUsers]       = useState(null);
   const [loadingUsers, setLoadingUsers] = useState(false);
@@ -594,6 +594,12 @@ function OrgRow({ org, isOwnOrg, onSuspend, onUnsuspend, onDelete, onPlanChange,
                   <button onClick={() => { onGenerateApiKey(org); setMenuOpen(false); }}
                     className="w-full flex items-center gap-2 px-3.5 py-2 text-xs text-indigo-700 dark:text-indigo-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
                     <KeyRound size={13} />{org.hasExternalInvoiceApiKey ? "Rotate API key" : "Generate API key"}
+                  </button>
+
+                  <button onClick={() => { onGenerateCarWashApiKey(org); setMenuOpen(false); }}
+                    title="Key for /api/public/expenses and /api/public/notifications/whatsapp"
+                    className="w-full flex items-center gap-2 px-3.5 py-2 text-xs text-indigo-700 dark:text-indigo-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+                    <KeyRound size={13} />{org.hasCarWashApiKey ? "Rotate expense/WhatsApp key" : "Generate expense/WhatsApp key"}
                   </button>
 
                   {!isOwnOrg && !org.platformAdminOrg && (
@@ -1120,6 +1126,22 @@ function SuperAdmin() {
       showToast(`API key for ${org.name} copied to clipboard — save it now, it won't be shown again.`);
     } catch (err) {
       showToast(err.response?.data?.message || "Failed to generate API key.", "error");
+    }
+  };
+
+  const doGenerateCarWashApiKey = async (org) => {
+    if (org.hasCarWashApiKey && !window.confirm(
+      `Rotating invalidates the old expense/WhatsApp key for ${org.name}. Continue?`
+    )) return;
+    try {
+      const res = await api.post(`/api/superadmin/organisations/${org.id}/car-wash-api-key`, {
+        rotate: org.hasCarWashApiKey,
+      });
+      setOrgs(prev => prev.map(o => o.id === org.id ? { ...o, hasCarWashApiKey: true } : o));
+      await navigator.clipboard.writeText(res.data.apiKey);
+      showToast(`Expense/WhatsApp key for ${org.name} copied to clipboard — save it now, it won't be shown again.`);
+    } catch (err) {
+      showToast(err.response?.data?.message || "Failed to generate expense/WhatsApp key.", "error");
     }
   };
 
@@ -1775,6 +1797,7 @@ function SuperAdmin() {
                         onWipeFoodOrders={setFoodOrderCleanupTarget}
                         onFeeSettings={setFeeSettingsTarget}
                         onGenerateApiKey={doGenerateApiKey}
+                        onGenerateCarWashApiKey={doGenerateCarWashApiKey}
                       />
                     ))}
                   </tbody>
