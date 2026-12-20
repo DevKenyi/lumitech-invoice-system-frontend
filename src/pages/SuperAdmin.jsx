@@ -4281,17 +4281,18 @@ function SuperAdmin() {
               </button>
             </div>
 
-            {/* Pending UBA confirmations */}
+            {/* Pending confirmations — can be UBA (always manual) or Flutterwave (should
+                auto-confirm via webhook; one showing up here usually means that failed) */}
             {pendingNotifs.length > 0 && (
               <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 rounded-xl p-4 space-y-2">
                 <p className="text-sm font-semibold text-amber-800 dark:text-amber-300 flex items-center gap-2">
-                  <Clock size={14} /> {pendingNotifs.length} Pending UBA Confirmation{pendingNotifs.length > 1 ? "s" : ""}
+                  <Clock size={14} /> {pendingNotifs.length} Pending Confirmation{pendingNotifs.length > 1 ? "s" : ""}
                 </p>
                 {pendingNotifs.map(n => (
                   <div key={n.id} className="flex items-center justify-between bg-white dark:bg-slate-800 rounded-lg px-3 py-2 text-sm">
                     <div>
                       <p className="font-medium text-slate-800 dark:text-slate-100">{n.organisation?.name || "Organisation"}</p>
-                      <p className="text-xs text-slate-400">₦{Number(n.totalAmount).toLocaleString("en-NG", { minimumFractionDigits: 2 })} · {new Date(n.notifiedAt).toLocaleString("en-NG", { dateStyle: "short", timeStyle: "short" })}</p>
+                      <p className="text-xs text-slate-400">₦{Number(n.totalAmount).toLocaleString("en-NG", { minimumFractionDigits: 2 })} · {n.paymentMethod || "—"} · {new Date(n.notifiedAt).toLocaleString("en-NG", { dateStyle: "short", timeStyle: "short" })}</p>
                     </div>
                     <button
                       onClick={() => confirmNotif(n.id, n.organisation?.name)}
