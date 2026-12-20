@@ -493,10 +493,12 @@ function OrgSettings() {
   // Flutterwave secret fields editing
   const [editingFwSecret, setEditingFwSecret] = useState(false);
   const [editingFwWebhook, setEditingFwWebhook] = useState(false);
+  const [testingFw, setTestingFw] = useState(false);
   // Monnify fields editing
   const [editingMonnifyApiKey, setEditingMonnifyApiKey] = useState(false);
   const [editingMonnifySecret, setEditingMonnifySecret] = useState(false);
   const [copiedMonnifyUrl, setCopiedMonnifyUrl] = useState(false);
+  const [testingMonnify, setTestingMonnify] = useState(false);
   // Moniepoint POS fields editing
   const [editingMoniepointSecret, setEditingMoniepointSecret] = useState(false);
   const [copiedMoniepointUrl, setCopiedMoniepointUrl] = useState(false);
@@ -602,6 +604,30 @@ function OrgSettings() {
       setToast({ visible: true, message: err.response?.data?.message || "Failed to save settings.", type: "error" });
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleTestFlutterwave = async () => {
+    setTestingFw(true);
+    try {
+      const res = await api.post("/api/org/test-connection/flutterwave");
+      setToast({ visible: true, message: res.data.message, type: res.data.success ? "success" : "error" });
+    } catch (err) {
+      setToast({ visible: true, message: err.response?.data?.message || "Failed to test Flutterwave connection.", type: "error" });
+    } finally {
+      setTestingFw(false);
+    }
+  };
+
+  const handleTestMonnify = async () => {
+    setTestingMonnify(true);
+    try {
+      const res = await api.post("/api/org/test-connection/monnify");
+      setToast({ visible: true, message: res.data.message, type: res.data.success ? "success" : "error" });
+    } catch (err) {
+      setToast({ visible: true, message: err.response?.data?.message || "Failed to test Monnify connection.", type: "error" });
+    } finally {
+      setTestingMonnify(false);
     }
   };
 
@@ -985,6 +1011,10 @@ function OrgSettings() {
                   <div className="flex items-center gap-3 px-4 py-2.5 border border-emerald-200 dark:border-emerald-800 rounded-xl bg-emerald-50 dark:bg-emerald-900/20">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                     <span className="text-sm font-mono text-emerald-700 dark:text-emerald-400 flex-1">FLWSECK-•••••••••••••••••••••</span>
+                    <button type="button" onClick={handleTestFlutterwave} disabled={testingFw}
+                      className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition disabled:opacity-50">
+                      {testingFw ? <Loader2 size={12} className="animate-spin" /> : null} Test
+                    </button>
                     <button type="button" onClick={() => { setEditingFwSecret(true); set("flutterwaveSecretKey", ""); }}
                       className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-orange-600 dark:hover:text-orange-400 transition">
                       <Pencil size={12} /> Change
@@ -1148,6 +1178,12 @@ function OrgSettings() {
                   <div className="flex items-center gap-3 px-4 py-2.5 border border-emerald-200 dark:border-emerald-800 rounded-xl bg-emerald-50 dark:bg-emerald-900/20">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                     <span className="text-sm font-mono text-emerald-700 dark:text-emerald-400 flex-1">••••••••••••••••••••••••</span>
+                    {form.monnifyApiKeyConfigured && (
+                      <button type="button" onClick={handleTestMonnify} disabled={testingMonnify}
+                        className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition disabled:opacity-50">
+                        {testingMonnify ? <Loader2 size={12} className="animate-spin" /> : null} Test
+                      </button>
+                    )}
                     <button type="button" onClick={() => { setEditingMonnifySecret(true); set("monnifyClientSecret", ""); }}
                       className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-green-600 dark:hover:text-green-400 transition">
                       <Pencil size={12} /> Change
