@@ -9,7 +9,7 @@ import {
   PhoneCall, Mail, Search, RefreshCw, Download, Copy, Link2, MessageSquare, RotateCcw,
   BookOpen, ExternalLink, Lightbulb, Plus, Edit2, Handshake, Gift,
   Tag, DollarSign, CheckSquare, Clock,
-  Monitor, Printer, ChevronRight, Eye, KeyRound, FlaskConical, Loader2, MoreVertical, Network,
+  Monitor, Printer, ChevronRight, Eye, KeyRound, FlaskConical, Loader2, MoreVertical, Network, Webhook,
 } from "lucide-react";
 import Toast from "../components/Toast";
 import ConfirmModal from "../components/ConfirmModal";
@@ -445,7 +445,7 @@ function FoodOrderCleanupModal({ org, onDone, onCancel }) {
 }
 
 // ── Org row (All Organisations table) ─────────────────────────────────────────
-function OrgRow({ org, isOwnOrg, onSuspend, onUnsuspend, onDelete, onPlanChange, onBillingExempt, onRemoveBillingExempt, onToggleTestOrg, onToggleWhatsappDisabled, onToggleSubsidiariesEnabled, onWipeFoodOrders, onFeeSettings, onGenerateApiKey, onGenerateCarWashApiKey }) {
+function OrgRow({ org, isOwnOrg, onSuspend, onUnsuspend, onDelete, onPlanChange, onBillingExempt, onRemoveBillingExempt, onToggleTestOrg, onToggleWhatsappDisabled, onToggleSubsidiariesEnabled, onWipeFoodOrders, onFeeSettings, onGenerateApiKey, onGenerateCarWashApiKey, onTestWebhook, testingWebhookOrgId }) {
   const [expanded, setExpanded] = useState(false);
   const [users, setUsers]       = useState(null);
   const [loadingUsers, setLoadingUsers] = useState(false);
@@ -596,6 +596,15 @@ function OrgRow({ org, isOwnOrg, onSuspend, onUnsuspend, onDelete, onPlanChange,
                     <KeyRound size={13} />{org.hasExternalInvoiceApiKey ? "Rotate API key" : "Generate API key"}
                   </button>
 
+                  {org.hasExternalInvoiceApiKey && (
+                    <button onClick={() => { onTestWebhook(org); setMenuOpen(false); }}
+                      disabled={testingWebhookOrgId === org.id}
+                      title="Sends a safe test ping to this org's external-invoice webhook URL — no real invoice involved"
+                      className="w-full flex items-center gap-2 px-3.5 py-2 text-xs text-indigo-700 dark:text-indigo-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition disabled:opacity-50">
+                      {testingWebhookOrgId === org.id ? <Loader2 size={13} className="animate-spin" /> : <Webhook size={13} />}Test webhook
+                    </button>
+                  )}
+
                   <button onClick={() => { onGenerateCarWashApiKey(org); setMenuOpen(false); }}
                     title="Key for /api/public/expenses and /api/public/notifications/whatsapp"
                     className="w-full flex items-center gap-2 px-3.5 py-2 text-xs text-indigo-700 dark:text-indigo-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
@@ -719,6 +728,7 @@ function SuperAdmin() {
     (Array.isArray(user?.roles) && user.roles.includes("PLATFORM_ADMIN"));
 
   const [tab, setTab]           = useState("overview");
+  const [testingWebhookOrgId, setTestingWebhookOrgId] = useState(null);
   const [dashboard, setDashboard] = useState(null);
   const [orgs, setOrgs]         = useState([]);
   const [pricingRows, setPricingRows] = useState([]);
@@ -1126,6 +1136,18 @@ function SuperAdmin() {
       showToast(`API key for ${org.name} copied to clipboard — save it now, it won't be shown again.`);
     } catch (err) {
       showToast(err.response?.data?.message || "Failed to generate API key.", "error");
+    }
+  };
+
+  const doTestExternalInvoiceWebhook = async (org) => {
+    setTestingWebhookOrgId(org.id);
+    try {
+      const res = await api.post(`/api/superadmin/organisations/${org.id}/test-external-invoice-webhook`);
+      showToast(res.data.message, res.data.success ? "success" : "error");
+    } catch (err) {
+      showToast(err.response?.data?.message || "Failed to test webhook.", "error");
+    } finally {
+      setTestingWebhookOrgId(null);
     }
   };
 
@@ -1797,6 +1819,8 @@ function SuperAdmin() {
                         onWipeFoodOrders={setFoodOrderCleanupTarget}
                         onFeeSettings={setFeeSettingsTarget}
                         onGenerateApiKey={doGenerateApiKey}
+                        onTestWebhook={doTestExternalInvoiceWebhook}
+                        testingWebhookOrgId={testingWebhookOrgId}
                         onGenerateCarWashApiKey={doGenerateCarWashApiKey}
                       />
                     ))}
