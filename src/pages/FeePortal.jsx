@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, Fragment } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import {
@@ -15,6 +15,58 @@ const fmtMoney = (val) =>
 const fmtDate = (d) =>
   new Date(d + "T00:00:00").toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" });
 
+function OrderBreakdownPanel({ data }) {
+  if (data === "loading") {
+    return (
+      <div className="flex items-center justify-center py-6">
+        <Loader2 size={18} className="animate-spin text-slate-400" />
+      </div>
+    );
+  }
+  if (data === "error" || !data) {
+    return <p className="text-xs text-red-500 text-center py-4">Could not load the order breakdown.</p>;
+  }
+  return (
+    <div className="px-4 py-3 bg-slate-50 space-y-3">
+      <div className="flex flex-wrap gap-2">
+        {data.methodTotals.map(m => (
+          <div key={m.paymentMethod} className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs">
+            <span className="font-semibold text-slate-700">{m.paymentMethod}</span>
+            <span className="text-slate-400"> · {m.count} order{m.count === 1 ? "" : "s"} · </span>
+            <span className="font-bold text-slate-800">₦{fmtMoney(m.total)}</span>
+          </div>
+        ))}
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-xs">
+          <thead>
+            <tr className="text-slate-400 uppercase">
+              <th className="text-left py-1 pr-2">Order #</th>
+              <th className="text-left py-1 pr-2">Time</th>
+              <th className="text-right py-1 pr-2">Total</th>
+              <th className="text-right py-1 pr-2">Conv. Fee</th>
+              <th className="text-left py-1 pr-2">Method</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {data.orders.map(o => (
+              <tr key={o.id}>
+                <td className="py-1 pr-2 font-mono text-slate-600">{o.orderNumber}</td>
+                <td className="py-1 pr-2 text-slate-500">
+                  {new Date(o.createdAt).toLocaleTimeString("en-NG", { hour: "2-digit", minute: "2-digit" })}
+                </td>
+                <td className="py-1 pr-2 text-right text-slate-700">₦{fmtMoney(o.total)}</td>
+                <td className="py-1 pr-2 text-right text-slate-700">₦{fmtMoney(o.convenienceFee)}</td>
+                <td className="py-1 pr-2 text-slate-600">{o.paymentMethod || "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 export default function FeePortal() {
   const { token } = useParams();
   const [searchParams] = useSearchParams();
@@ -27,6 +79,7 @@ export default function FeePortal() {
   const [notified, setNotified] = useState(false);
   const [flwLoading, setFlwLoading] = useState(false);
   const [expandedRow, setExpandedRow] = useState(null);
+  const [breakdowns, setBreakdowns] = useState({});
 
   const load = useCallback(async () => {
     try {
@@ -66,6 +119,17 @@ export default function FeePortal() {
     } catch (e) {
       alert(e.response?.data?.message || "Could not generate payment link. Please try again.");
       setFlwLoading(false);
+    }
+  }
+
+  function toggleRow(date) {
+    const next = expandedRow === date ? null : date;
+    setExpandedRow(next);
+    if (next && !breakdowns[next]) {
+      setBreakdowns(b => ({ ...b, [next]: "loading" }));
+      pub.get(`/api/public/fees/${token}/orders?date=${next}`)
+        .then(res => setBreakdowns(b => ({ ...b, [next]: res.data })))
+        .catch(() => setBreakdowns(b => ({ ...b, [next]: "error" })));
     }
   }
 
@@ -161,17 +225,24 @@ export default function FeePortal() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {unpaidRows.map(r => (
-                  <tr key={r.date} className="hover:bg-slate-50">
-                    <td className="px-4 py-3 text-slate-700 font-medium">{fmtDate(r.date)}</td>
-                    <td className="px-4 py-3 text-center text-slate-500">{r.orderCount}</td>
-                    <td className="px-4 py-3 text-right font-semibold text-slate-800">₦{fmtMoney(r.totalFees)}</td>
-                    <td className="px-4 py-3 text-right">
-                      <button onClick={() => setExpandedRow(expandedRow === r.date ? null : r.date)}
-                        className="text-slate-400 hover:text-blue-600 transition-colors">
-                        {expandedRow === r.date ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                      </button>
-                    </td>
-                  </tr>
+                  <Fragment key={r.date}>
+                    <tr className="hover:bg-slate-50">
+                      <td className="px-4 py-3 text-slate-700 font-medium">{fmtDate(r.date)}</td>
+                      <td className="px-4 py-3 text-center text-slate-500">{r.orderCount}</td>
+                      <td className="px-4 py-3 text-right font-semibold text-slate-800">₦{fmtMoney(r.totalFees)}</td>
+                      <td className="px-4 py-3 text-right">
+                        <button onClick={() => toggleRow(r.date)}
+                          className="text-slate-400 hover:text-blue-600 transition-colors">
+                          {expandedRow === r.date ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                        </button>
+                      </td>
+                    </tr>
+                    {expandedRow === r.date && (
+                      <tr>
+                        <td colSpan={4} className="p-0"><OrderBreakdownPanel data={breakdowns[r.date]} /></td>
+                      </tr>
+                    )}
+                  </Fragment>
                 ))}
               </tbody>
               <tfoot>
@@ -196,14 +267,25 @@ export default function FeePortal() {
             <table className="w-full text-sm">
               <tbody className="divide-y divide-slate-100">
                 {paidRows.map(r => (
-                  <tr key={r.date} className="opacity-60">
-                    <td className="px-4 py-2.5 text-slate-600">{fmtDate(r.date)}</td>
-                    <td className="px-4 py-2.5 text-center text-slate-400">{r.orderCount}</td>
-                    <td className="px-4 py-2.5 text-right text-slate-600">₦{fmtMoney(r.totalFees)}</td>
-                    <td className="px-4 py-2.5 text-right">
-                      <span className="text-xs px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-full">Paid</span>
-                    </td>
-                  </tr>
+                  <Fragment key={r.date}>
+                    <tr className="opacity-60 hover:opacity-100 transition-opacity">
+                      <td className="px-4 py-2.5 text-slate-600">{fmtDate(r.date)}</td>
+                      <td className="px-4 py-2.5 text-center text-slate-400">{r.orderCount}</td>
+                      <td className="px-4 py-2.5 text-right text-slate-600">₦{fmtMoney(r.totalFees)}</td>
+                      <td className="px-4 py-2.5 text-right flex items-center justify-end gap-2">
+                        <span className="text-xs px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-full">Paid</span>
+                        <button onClick={() => toggleRow(r.date)}
+                          className="text-slate-400 hover:text-blue-600 transition-colors">
+                          {expandedRow === r.date ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                        </button>
+                      </td>
+                    </tr>
+                    {expandedRow === r.date && (
+                      <tr>
+                        <td colSpan={4} className="p-0"><OrderBreakdownPanel data={breakdowns[r.date]} /></td>
+                      </tr>
+                    )}
+                  </Fragment>
                 ))}
               </tbody>
             </table>
