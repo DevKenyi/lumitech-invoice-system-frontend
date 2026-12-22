@@ -218,6 +218,24 @@ export default function SalesReport() {
             </div>
           )}
 
+          {/* Payment method breakdown — for reconciling recorded cash against cash-at-hand */}
+          {report?.paymentMethodBreakdown?.length > 0 && (
+            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5">
+              <h2 className="font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
+                <Receipt className="w-4 h-4 text-emerald-600" /> Payment Method Breakdown
+              </h2>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {report.paymentMethodBreakdown.map(m => (
+                  <div key={m.paymentMethod} className="rounded-xl p-4 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40">
+                    <p className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1">{m.paymentMethod?.replace("_", " ")}</p>
+                    <p className="text-lg font-extrabold text-slate-800 dark:text-white">{fmt(m.revenue)}</p>
+                    <p className="text-xs mt-0.5 text-slate-400">{m.transactions} order{m.transactions !== 1 ? "s" : ""}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Sales/Orders history table */}
           <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
             <div className="p-5 border-b border-slate-100 dark:border-slate-700">
