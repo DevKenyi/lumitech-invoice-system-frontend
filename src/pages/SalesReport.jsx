@@ -1,9 +1,10 @@
 // SalesReport.jsx — Sales analytics and history
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import api from "../services/api";
 import {
   TrendingUp, ShoppingBag, Users, BarChart2,
-  RefreshCw, ChevronRight, Receipt, UtensilsCrossed, FileText, Store, Tag,
+  RefreshCw, ChevronRight, ChevronDown, ChevronUp, Receipt, UtensilsCrossed, FileText, Store, Tag,
+  Banknote, CreditCard, AlertTriangle,
 } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import Toast from "../components/Toast";
@@ -21,6 +22,115 @@ const TABS = [
   { key: "food",   label: "Food POS",     icon: <UtensilsCrossed className="w-4 h-4" /> },
 ];
 
+function ReconciliationCard({ title, icon, total, count, orders, subBreakdown, warning, fmt }) {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <div className={`rounded-2xl border p-5 ${
+      warning
+        ? "bg-amber-50 dark:bg-amber-900/10 border-amber-200 dark:border-amber-800"
+        : "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700"
+    }`}>
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          {icon}
+          <p className="font-bold text-slate-800 dark:text-white">{title}</p>
+        </div>
+        <button onClick={() => setExpanded(v => !v)}
+          className="text-slate-400 hover:text-blue-600 transition-colors flex items-center gap-1 text-xs font-medium">
+          {count} order{count === 1 ? "" : "s"}
+          {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+        </button>
+      </div>
+      <p className="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">{fmt(total)}</p>
+
+      {subBreakdown && (
+        <div className="flex flex-wrap gap-2 mt-3">
+          {subBreakdown.map(s => (
+            <div key={s.label} className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs">
+              <span className="font-semibold text-slate-700 dark:text-slate-200">{s.label}</span>
+              <span className="text-slate-400"> · {s.count} · </span>
+              <span className="font-bold text-slate-800 dark:text-white">{fmt(s.total)}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {expanded && (
+        <div className="mt-4 -mx-5 -mb-5 border-t border-slate-100 dark:border-slate-700 overflow-x-auto">
+          {orders.length === 0 ? (
+            <p className="text-center py-6 text-slate-400 text-sm">No orders in this period</p>
+          ) : (
+            <table className="w-full text-xs">
+              <thead className="bg-slate-50 dark:bg-slate-900/40 text-slate-400 uppercase">
+                <tr>
+                  <th className="text-left px-5 py-2">Order #</th>
+                  <th className="text-left px-2 py-2">Time</th>
+                  <th className="text-right px-2 py-2">Amount</th>
+                  <th className="text-left px-2 py-2">Method</th>
+                  <th className="text-left px-2 py-2 pr-5">Cashier</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-700">
+                {orders.map(o => (
+                  <tr key={o.id}>
+                    <td className="px-5 py-2 font-mono text-blue-600">{o.orderNumber}</td>
+                    <td className="px-2 py-2 text-slate-500">
+                      {new Date(o.createdAt).toLocaleString("en-NG", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
+                    </td>
+                    <td className="px-2 py-2 text-right font-semibold text-slate-800 dark:text-white">{fmt(o.total)}</td>
+                    <td className="px-2 py-2 text-slate-600 dark:text-slate-300">{o.paymentMethod || "—"}</td>
+                    <td className="px-2 py-2 pr-5 text-slate-500">{o.cashier || "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function CashReconciliationSection({ data, fmt }) {
+  if (!data) return null;
+
+  const hasUnspecified = data.unspecified.count > 0;
+
+  return (
+    <div className="space-y-4">
+      {/* Overall total — Cash + Transfer&Card + Unspecified always equals this */}
+      <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-5 text-white">
+        <p className="text-xs font-semibold uppercase tracking-wide text-blue-100">Overall Total</p>
+        <p className="text-3xl font-extrabold mt-1">{fmt(data.overallTotal)}</p>
+        <p className="text-xs text-blue-100 mt-1">{data.overallCount} paid order{data.overallCount === 1 ? "" : "s"}</p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <ReconciliationCard
+          title="Cash" icon={<Banknote className="w-4 h-4 text-emerald-600" />}
+          total={data.cash.total} count={data.cash.count} orders={data.cash.orders} fmt={fmt}
+        />
+        <ReconciliationCard
+          title="Transfer & Card" icon={<CreditCard className="w-4 h-4 text-blue-600" />}
+          total={data.nonCash.total} count={data.nonCash.count} orders={data.nonCash.orders} fmt={fmt}
+          subBreakdown={[
+            { label: "Transfer", total: data.nonCash.transferTotal, count: data.nonCash.transferCount },
+            { label: "Card", total: data.nonCash.cardTotal, count: data.nonCash.cardCount },
+          ]}
+        />
+      </div>
+
+      {hasUnspecified && (
+        <ReconciliationCard
+          title="Unspecified" warning icon={<AlertTriangle className="w-4 h-4 text-amber-600" />}
+          total={data.unspecified.total} count={data.unspecified.count} orders={data.unspecified.orders} fmt={fmt}
+        />
+      )}
+    </div>
+  );
+}
+
 export default function SalesReport() {
   const { fmt } = useOrg();
   const [tab, setTab]         = useState("retail");
@@ -32,6 +142,8 @@ export default function SalesReport() {
   const [totalPages, setTotalPages] = useState(1);
   const [toast, setToast]     = useState({ visible: false, message: "", type: "info" });
   const [generatingInvoice, setGeneratingInvoice] = useState(null);
+  const [cashRecon, setCashRecon] = useState(null);
+  const firstFoodVisit = useRef(true);
 
   const load = async (p = 0, per = period, t = tab) => {
     setLoading(true);
@@ -45,19 +157,30 @@ export default function SalesReport() {
         setSales(salesRes.data.content || []);
         setTotalPages(salesRes.data.totalPages || 1);
       } else {
-        const [reportRes, salesRes] = await Promise.all([
+        const [reportRes, salesRes, cashReconRes] = await Promise.all([
           api.get(`/api/orders/report?period=${per}`),
           api.get(`/api/orders/by-period?period=${per}&page=${p}&size=20`),
+          api.get(`/api/orders/cash-reconciliation?period=${per}`),
         ]);
         setReport(reportRes.data);
         setSales(salesRes.data.content || []);
         setTotalPages(salesRes.data.totalPages || 1);
+        setCashRecon(cashReconRes.data);
       }
     } catch { setToast({ visible: true, message: "Failed to load sales data", type: "error" }); }
     finally { setLoading(false); }
   };
 
-  useEffect(() => { load(0, period, tab); setPage(0); }, [period, tab]);
+  useEffect(() => {
+    let effectivePeriod = period;
+    if (tab === "food" && firstFoodVisit.current) {
+      firstFoodVisit.current = false;
+      effectivePeriod = "today";
+      setPeriod("today"); // keeps the period selector in sync with what's actually loaded
+    }
+    load(0, effectivePeriod, tab);
+    setPage(0);
+  }, [period, tab]);
   useEffect(() => { load(page, period, tab); }, [page]);
 
   const generateInvoice = async (saleId) => {
@@ -132,6 +255,11 @@ export default function SalesReport() {
         </div>
       ) : (
         <>
+          {/* Cash reconciliation — Food POS only, same period filter as the rest of the page */}
+          {tab === "food" && (
+            <CashReconciliationSection data={cashRecon} fmt={fmt} />
+          )}
+
           {/* Stat cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {statCards.map(s => (
