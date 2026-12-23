@@ -7,6 +7,15 @@
 
 const releaseNotes = [
   {
+    date: "2026-12-23",
+    title: "End-of-day cash reconciliation for Food POS",
+    bullets: [
+      "Sales Reports → Food POS now splits your totals into Cash and Transfer & Card, so you can count your cash drawer against cash orders, and check transfer/card against your bank or terminal, separately.",
+      "Tap into either total to see every order behind it — order number, time, amount, payment method and who took it.",
+      "Any order with a missing or unclear payment method shows up on its own as \"Unspecified\" instead of being guessed into the wrong bucket.",
+    ],
+  },
+  {
     date: "2026-11-14",
     title: "Subsidiaries",
     bullets: [
