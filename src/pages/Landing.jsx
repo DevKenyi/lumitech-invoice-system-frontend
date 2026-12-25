@@ -15,7 +15,7 @@ import WhatsAppChat        from "../components/WhatsAppChat";
 
 export default function Landing() {
   return (
-    <div className="min-h-screen bg-[#0a0a0f] font-sans antialiased" style={{ overflowX: "clip" }}>
+    <div className="ll-landing min-h-screen bg-[#0a0a0f] font-sans antialiased" style={{ overflowX: "clip" }}>
       <LandingNav />
       <LandingHero />
       <JoyFace />

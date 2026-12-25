@@ -5,7 +5,7 @@ import { FileText, ChevronRight, Menu, X as XIcon } from "lucide-react";
 export default function LandingNav() {
   const [open, setOpen] = useState(false);
   return (
-    <nav className="sticky top-0 z-50 bg-[#0a0a0f]/90 backdrop-blur-xl border-b border-white/8">
+    <nav className="ll-landing-nav sticky top-0 z-50 bg-[#0a0a0f]/90 backdrop-blur-xl border-b border-white/8">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5">
           <div className="p-2 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl shadow-lg shadow-blue-600/30">

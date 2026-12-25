@@ -36,7 +36,7 @@ function InvoiceCard({ id, client, amount, status, color }) {
 
 export default function LandingHero() {
   return (
-    <section className="relative overflow-hidden bg-[#0a0a0f] pt-16 pb-0">
+    <section className="ll-landing-hero relative overflow-hidden bg-[#0a0a0f] pt-16 pb-0">
       {/* Glow orbs */}
       <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-blue-600/20 rounded-full blur-[120px]" />
       <div className="pointer-events-none absolute top-20 -left-32 w-72 h-72 bg-indigo-600/15 rounded-full blur-[90px]" />

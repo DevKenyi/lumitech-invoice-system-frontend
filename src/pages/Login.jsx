@@ -111,21 +111,39 @@ function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        {/* Logo / Branding */}
-        <div className="text-center mb-8">
-          <img src="/sparkle-mark.png" alt="" className="w-14 h-14 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-            Lumi<span className="text-indigo-600">Ledger</span>
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Sign in to your account
-          </p>
-        </div>
+    <div className="ll-login-page min-h-screen flex items-center justify-center p-4 sm:p-8">
+      <div className="ll-login-shell">
+        <aside className="ll-login-context">
+          <Link to="/" className="ll-login-wordmark">
+            <img src="/sparkle-mark.png" alt="" />
+            <span>LumiLedger</span>
+          </Link>
+          <div className="ll-login-context-copy">
+            <p className="ll-login-eyebrow">Business finances, made clear</p>
+            <h2>Keep every important number in view.</h2>
+            <p>Bring invoicing, expenses, and financial reporting into one calm workspace.</p>
+            <ul>
+              <li>Track invoices and customer payments.</li>
+              <li>Keep your expenses and reports together.</li>
+              <li>Understand where your business stands.</li>
+            </ul>
+          </div>
+          <p className="ll-login-context-foot">Built for businesses across Africa.</p>
+        </aside>
+
+        <div className="ll-login-content">
+          <Link to="/" className="ll-login-mobile-brand">
+            <img src="/sparkle-mark.png" alt="" />
+            <span>LumiLedger</span>
+          </Link>
+          <div className="ll-login-heading">
+            <p className="ll-login-eyebrow">Welcome back</p>
+            <h1>Sign in to LumiLedger</h1>
+            <p>Access your business finance workspace.</p>
+          </div>
 
         {/* Login Card */}
-        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
+        <div className="ll-login-card bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
 
           {/* Error banner */}
           {error && (
@@ -223,12 +241,13 @@ function Login() {
             </button>
           </form>
 
-          <p className="text-sm text-center text-slate-500 mt-6">
+          <p className="ll-login-signup text-sm text-center text-slate-500 mt-6">
             Don't have an account?{" "}
             <Link to="/register" className="text-blue-600 font-medium hover:text-blue-700 transition">
               Sign up
             </Link>
           </p>
+        </div>
         </div>
       </div>
     </div>
