@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Sparkles, X } from "lucide-react";
+import { Megaphone, X } from "lucide-react";
 import releaseNotes from "../data/releaseNotes";
 
 const SEEN_KEY = "whatsNewSeenAt";
@@ -40,7 +40,7 @@ export default function WhatsNewBell({ align = "right" }) {
         className="relative p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition"
         title="What's new"
       >
-        <Sparkles size={20} />
+        <Megaphone size={20} />
         {unseen && (
           <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-blue-500" />
         )}
@@ -54,7 +54,7 @@ export default function WhatsNewBell({ align = "right" }) {
         >
           <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-slate-700">
             <div className="flex items-center gap-2">
-              <Sparkles size={16} className="text-blue-500" />
+              <Megaphone size={16} className="text-blue-500" />
               <span className="text-sm font-semibold text-slate-900 dark:text-white">
                 What's new
               </span>

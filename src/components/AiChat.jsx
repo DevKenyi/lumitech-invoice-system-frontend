@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
-import { Sparkles, X, Send, Loader2, Bot, ArrowLeft, CheckCircle, XCircle, Banknote, BookOpen, Bell, FileText } from "lucide-react";
+import { X, Send, Loader2, ArrowLeft, CheckCircle, XCircle, Banknote, BookOpen, Bell, FileText } from "lucide-react";
 import api from "../services/api";
+import LumiSparkIcon from "./icons/LumiSparkIcon";
 
 const STARTERS = [
   "Who owes me money?",
@@ -418,7 +419,7 @@ export default function AiChat() {
       {/* Floating trigger button */}
       {!open && !hidden && (
         <div
-          className="fixed right-5 z-50 flex items-center gap-1 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 shadow-xl shadow-indigo-500/40 hover:shadow-2xl hover:shadow-indigo-500/50 transition-shadow duration-150"
+          className="fixed right-5 z-50 flex items-center gap-1 rounded-full bg-slate-900 border border-slate-700/60 shadow-xl shadow-slate-900/30 hover:shadow-2xl hover:shadow-slate-900/40 transition-shadow duration-150"
           style={{ bottom: "calc(1.5rem + env(safe-area-inset-bottom))" }}
         >
           <button
@@ -426,7 +427,7 @@ export default function AiChat() {
             aria-label="Ask Lumi AI"
             className="flex items-center gap-2 pl-4 pr-2 py-3 hover:scale-105 active:scale-95 transition-transform duration-150"
           >
-            <Sparkles className="w-4 h-4 text-white shrink-0" />
+            <LumiSparkIcon size={16} className="text-amber-400 shrink-0" />
             <span className="text-sm font-semibold text-white">Ask Lumi</span>
           </button>
           <button
@@ -436,7 +437,7 @@ export default function AiChat() {
             }}
             aria-label="Hide Ask Lumi for now"
             title="Hide for now — comes back when you reload the page"
-            className="p-1.5 mr-2 rounded-full hover:bg-white/20 text-white/80 hover:text-white transition-colors"
+            className="p-1.5 mr-2 rounded-full hover:bg-white/10 text-white/80 hover:text-white transition-colors"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -462,25 +463,25 @@ export default function AiChat() {
 
           {/* Header */}
           <div
-            className="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-indigo-500 to-violet-600 sm:rounded-t-2xl shrink-0"
+            className="flex items-center gap-3 px-4 py-3 bg-slate-900 sm:rounded-t-2xl shrink-0"
             style={{ paddingTop: "calc(0.75rem + env(safe-area-inset-top))" }}
           >
             <button
               onClick={() => setOpen(false)}
-              className="sm:hidden p-1.5 rounded-lg hover:bg-indigo-400/40 text-white transition-colors"
+              className="sm:hidden p-1.5 rounded-lg hover:bg-white/10 text-white transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
-            <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-              <Bot className="w-4 h-4 text-white" />
+            <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+              <LumiSparkIcon size={16} className="text-amber-400" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-white leading-tight">LumiLedger AI</p>
-              <p className="text-[10px] text-indigo-200">Connected to your live accounting data</p>
+              <p className="text-[10px] text-slate-400">Connected to your live accounting data</p>
             </div>
             <button
               onClick={() => setOpen(false)}
-              className="hidden sm:flex p-1.5 rounded-lg hover:bg-indigo-400/40 text-white transition-colors"
+              className="hidden sm:flex p-1.5 rounded-lg hover:bg-white/10 text-white transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -492,8 +493,8 @@ export default function AiChat() {
             {/* Empty state */}
             {messages.length === 0 && !loading && (
               <div className="flex flex-col items-center justify-center h-full gap-6 pb-8">
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg">
-                  <Sparkles className="w-8 h-8 text-white" />
+                <div className="w-16 h-16 rounded-full bg-slate-900 flex items-center justify-center shadow-lg">
+                  <LumiSparkIcon size={32} className="text-amber-400" />
                 </div>
                 <div className="text-center">
                   <p className="font-semibold text-slate-800 dark:text-white text-lg">How can I help?</p>
@@ -504,7 +505,7 @@ export default function AiChat() {
                     <button
                       key={s}
                       onClick={() => send(s)}
-                      className="text-left text-xs px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:border-indigo-200 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors leading-snug"
+                      className="text-left text-xs px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-900/20 hover:border-amber-200 dark:hover:border-amber-800 hover:text-amber-700 dark:hover:text-amber-400 transition-colors leading-snug"
                     >
                       {s}
                     </button>
@@ -517,8 +518,8 @@ export default function AiChat() {
             {messages.map((msg, i) => (
               <div key={i} className={`flex gap-2 ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                 {msg.role === "ai" && (
-                  <div className="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shrink-0 mt-0.5">
-                    <Bot className="w-3.5 h-3.5 text-white" />
+                  <div className="w-7 h-7 rounded-full bg-slate-900 flex items-center justify-center shrink-0 mt-0.5">
+                    <LumiSparkIcon size={14} className="text-amber-400" />
                   </div>
                 )}
                 <div className="max-w-[78%] flex flex-col">
@@ -526,7 +527,7 @@ export default function AiChat() {
                     <div className={`
                       text-sm px-4 py-2.5 rounded-2xl
                       ${msg.role === "user"
-                        ? "bg-indigo-500 text-white rounded-br-sm whitespace-pre-wrap leading-relaxed"
+                        ? "bg-slate-900 text-white rounded-br-sm whitespace-pre-wrap leading-relaxed"
                         : msg.error
                         ? "bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-bl-sm leading-relaxed"
                         : "bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-bl-sm"
@@ -551,7 +552,7 @@ export default function AiChat() {
                           key={chip}
                           onClick={() => send(chip)}
                           disabled={loading}
-                          className="text-[11px] px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:border-indigo-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="text-[11px] px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-amber-900/20 hover:border-amber-200 dark:hover:border-amber-800 hover:text-amber-700 dark:hover:text-amber-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                         >
                           {chip}
                         </button>
@@ -565,8 +566,8 @@ export default function AiChat() {
             {/* Typing indicator */}
             {loading && (
               <div className="flex gap-2 justify-start">
-                <div className="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shrink-0">
-                  <Bot className="w-3.5 h-3.5 text-white" />
+                <div className="w-7 h-7 rounded-full bg-slate-900 flex items-center justify-center shrink-0">
+                  <LumiSparkIcon size={14} className="text-amber-400" />
                 </div>
                 <div className="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-bl-sm px-4 py-3 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce [animation-delay:0ms]" />
@@ -599,7 +600,7 @@ export default function AiChat() {
               <button
                 onClick={() => send()}
                 disabled={!input.trim() || loading}
-                className="w-8 h-8 rounded-full bg-indigo-500 hover:bg-indigo-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center shrink-0 mb-0.5"
+                className="w-8 h-8 rounded-full bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center shrink-0 mb-0.5"
               >
                 <Send className="w-3.5 h-3.5 text-white" />
               </button>
