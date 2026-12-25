@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { CheckCircle, XCircle, Loader2, Mail } from "lucide-react";
+import LumiWordmark from "../components/LumiWordmark";
 
 const BASE_URL = import.meta.env.VITE_API_URL ||
   (import.meta.env.DEV ? "http://localhost:8081" : "https://ledgerapi.lumitechsystems.com");
@@ -45,9 +46,7 @@ function VerifyEmail() {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 flex items-center justify-center p-4">
       <div className="w-full max-w-md text-center">
         {/* Branding */}
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-8">
-          Lumi<span className="text-blue-600">Ledger</span>
-        </h1>
+        <h1 className="mb-8"><LumiWordmark className="text-2xl" /></h1>
 
         <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-8">
           {status === "loading" && (

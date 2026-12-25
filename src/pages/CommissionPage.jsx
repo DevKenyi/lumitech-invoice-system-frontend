@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import LumiWordmark from "../components/LumiWordmark";
 import axios from "axios";
 
 const API_BASE = import.meta.env.VITE_API_URL || "";
@@ -58,9 +59,7 @@ export default function CommissionPage() {
         {/* Header */}
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
-            <span className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
-              Lumi<span className="text-blue-600">Ledger</span>
-            </span>
+            <LumiWordmark className="text-xl tracking-tight" />
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Business Manager Earnings</p>
           </div>
           <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${

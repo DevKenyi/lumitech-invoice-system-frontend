@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import LumiWordmark from "../components/LumiWordmark";
 
 // ── Documentation content ────────────────────────────────────────────────────
 
@@ -848,7 +849,7 @@ export default function Docs() {
       {/* Print-only title block — hidden on screen, visible when printing */}
       <div className="docs-print-title px-8 pt-8 pb-4 border-b border-slate-200">
         <p className="text-2xl font-bold tracking-tight">
-          Lumi<span style={{ color: "#2563eb" }}>Ledger</span> — Help & Documentation
+          <LumiWordmark /> — Help &amp; Documentation
         </p>
         <p className="text-sm text-slate-500 mt-1">
           Printed {new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
@@ -862,7 +863,7 @@ export default function Docs() {
 
           {/* Logo */}
           <Link to="/" className="text-sm sm:text-base font-bold tracking-tight shrink-0">
-            Lumi<span className="text-blue-600">Ledger</span>
+            <LumiWordmark />
           </Link>
           <span className="text-slate-300 dark:text-slate-700 select-none hidden sm:block">|</span>
           <span className="text-sm text-slate-500 dark:text-slate-400 shrink-0 hidden sm:block">Docs</span>

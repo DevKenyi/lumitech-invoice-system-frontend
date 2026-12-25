@@ -7,6 +7,7 @@ import SubsidiaryViewBanner from "./SubsidiaryViewBanner";
 import NotificationBell from "./NotificationBell";
 import WhatsNewBell from "./WhatsNewBell";
 import AiChat from "./AiChat";
+import LumiWordmark from "./LumiWordmark";
 import { Menu, Lock, Search } from "lucide-react";
 import api from "../services/api";
 
@@ -154,7 +155,8 @@ function Layout({ children }) {
             <Menu size={22} className="text-slate-600 dark:text-slate-300" />
           </button>
           <div className="flex items-center gap-2 min-w-0 flex-1">
-            <img src="/sparkle-mark.png" alt="" className="w-6 h-6 shrink-0" />
+            <LumiWordmark className="text-sm shrink-0" />
+            <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">/</span>
             <span className="font-semibold text-slate-900 dark:text-white truncate">{pageTitle}</span>
           </div>
           <button

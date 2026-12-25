@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { getUserFromToken } from "./services/api";
 import { OrgProvider } from "./context/OrgContext";
 import { SubsidiaryViewProvider } from "./context/SubsidiaryViewContext";
+import LumiWordmark from "./components/LumiWordmark";
 
 import Dashboard from "./pages/Dashboard";
 import CreateInvoice from "./pages/CreateInvoice";
@@ -161,9 +162,7 @@ function SuspendGate({ children }) {
         <div className="w-full max-w-md">
           {/* Logo */}
           <div className="text-center mb-8">
-            <span className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
-              Lumi<span className="text-indigo-600">Ledger</span>
-            </span>
+            <LumiWordmark className="text-2xl tracking-tight" />
           </div>
 
           {/* Card */}
@@ -237,9 +236,7 @@ function SuspendGate({ children }) {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
           {/* Minimal header */}
           <div className="flex items-center justify-between mb-6">
-            <span className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
-              Lumi<span className="text-indigo-600">Ledger</span>
-            </span>
+            <LumiWordmark className="text-lg tracking-tight" />
             <button
               onClick={() => { localStorage.removeItem("token"); sessionStorage.removeItem("subsidiaryDrillIn"); window.location.href = "/login"; }}
               className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition"

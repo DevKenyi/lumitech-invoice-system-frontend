@@ -32,6 +32,14 @@
   color: var(--ll-public-ink) !important;
 }
 
+.ll-landing .ll-wordmark {
+  color: var(--ll-public-ink) !important;
+}
+
+.ll-landing .ll-wordmark > span {
+  color: var(--ll-public-brand) !important;
+}
+
 .ll-landing section {
   background-color: var(--ll-public-canvas) !important;
   color: var(--ll-public-ink);

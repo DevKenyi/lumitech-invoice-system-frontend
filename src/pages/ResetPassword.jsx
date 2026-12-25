@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { Lock, Eye, EyeOff, CheckCircle } from "lucide-react";
+import LumiWordmark from "../components/LumiWordmark";
 
 const BASE_URL = import.meta.env.VITE_API_URL ||
   (import.meta.env.DEV ? "http://localhost:8081" : "https://ledgerapi.lumitechsystems.com");
@@ -45,10 +46,7 @@ function ResetPassword() {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <img src="/sparkle-mark.png" alt="" className="w-14 h-14 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-            Lumi<span className="text-indigo-600">Ledger</span>
-          </h1>
+          <h1 className="text-2xl"><LumiWordmark /></h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Reset your password</p>
         </div>
 

@@ -8,6 +8,7 @@ import { setUserType, setRegisteredAs } from "../utils/userType";
 import posthog from 'posthog-js';
 import axios from "axios";
 import { LogIn, User, Lock, Mail, Eye, EyeOff } from "lucide-react";
+import LumiWordmark from "../components/LumiWordmark";
 
 const BASE_URL = import.meta.env.VITE_API_URL ||
   (import.meta.env.DEV ? "http://localhost:8081" : "https://ledgerapi.lumitechsystems.com");
@@ -115,8 +116,7 @@ function Login() {
       <div className="ll-login-shell">
         <aside className="ll-login-context">
           <Link to="/" className="ll-login-wordmark">
-            <img src="/sparkle-mark.png" alt="" />
-            <span>LumiLedger</span>
+            <LumiWordmark />
           </Link>
           <div className="ll-login-context-copy">
             <p className="ll-login-eyebrow">Business finances, made clear</p>
@@ -133,8 +133,7 @@ function Login() {
 
         <div className="ll-login-content">
           <Link to="/" className="ll-login-mobile-brand">
-            <img src="/sparkle-mark.png" alt="" />
-            <span>LumiLedger</span>
+            <LumiWordmark />
           </Link>
           <div className="ll-login-heading">
             <p className="ll-login-eyebrow">Welcome back</p>

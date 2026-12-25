@@ -17,6 +17,27 @@
   --ll-radius: 11px;
 }
 
+.ll-wordmark {
+  display: inline-block;
+  color: #18232f;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.ll-wordmark > span {
+  color: #465db5;
+}
+
+.dark .ll-wordmark {
+  color: #edf1f4;
+}
+
+.dark .ll-wordmark > span {
+  color: #8da1ec;
+}
+
 .dark {
   --ll-canvas: #111820;
   --ll-surface: #19232d;

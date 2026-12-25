@@ -36,6 +36,7 @@ import {
 } from "lucide-react";
 import { useOrg } from "../context/OrgContext";
 import PaymentFollowup from "./PaymentFollowup";
+import LumiWordmark from "../components/LumiWordmark";
 
 function InvoiceList() {
   const { fmt } = useOrg();
@@ -194,7 +195,7 @@ function InvoiceList() {
           <div className="flex items-center justify-between">
             {/* Logo & Title */}
             <div className="flex items-center gap-3">
-              <img src="/sparkle-mark.png" alt="" className="w-9 h-9 flex-shrink-0" />
+              <LumiWordmark className="text-sm shrink-0" />
               <div>
                 <h1 className="text-xl font-semibold text-slate-900 dark:text-white">
                   {orgName ? <>{orgName} <span className="text-blue-600">Invoices</span></> : <span className="text-blue-600">Invoices</span>}

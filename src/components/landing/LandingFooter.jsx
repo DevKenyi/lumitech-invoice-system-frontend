@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FileText } from "lucide-react";
+import LumiWordmark from "../LumiWordmark";
 
 const LINKS = {
   Product: [
@@ -31,12 +31,7 @@ export default function LandingFooter() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <Link to="/" className="flex items-center gap-2.5 mb-4">
-              <div className="p-2 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl shadow-lg shadow-blue-600/30">
-                <FileText className="w-4 h-4 text-white" />
-              </div>
-              <span className="font-bold text-white text-lg tracking-tight">
-                LumiLedger<span className="text-blue-400">.</span>
-              </span>
+              <LumiWordmark className="text-lg" />
             </Link>
             <p className="text-sm text-slate-500 leading-relaxed max-w-[200px]">
               Business finances built for Nigeria, Ghana &amp; South Africa.

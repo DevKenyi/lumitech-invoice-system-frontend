@@ -16,6 +16,7 @@ import { getUserType, setUserType, getRegisteredAs, USER_TYPES, paymentLabel } f
 import posthog from 'posthog-js';
 import NotificationBell from "./NotificationBell";
 import WhatsNewBell from "./WhatsNewBell";
+import LumiWordmark from "./LumiWordmark";
 
 // ── Command Palette ───────────────────────────────────────────────────────────
 function CommandPalette({ items, onClose }) {
@@ -544,11 +545,8 @@ function Navbar({ onClose }) {
         style={{ paddingTop: "calc(0.75rem + env(safe-area-inset-top))" }}
       >
         <div className={`flex items-center gap-2 ${effectiveCollapsed ? "justify-center w-full" : ""}`}>
-          <img src="/sparkle-mark.png" alt="" className="w-7 h-7 flex-shrink-0" />
           {!effectiveCollapsed && (
-            <span className="font-bold text-base text-slate-900 dark:text-white truncate">
-              LumiLedger<span className="text-indigo-600">.</span>
-            </span>
+            <LumiWordmark className="text-base truncate" />
           )}
         </div>
         <div className="flex items-center gap-1 flex-shrink-0">
