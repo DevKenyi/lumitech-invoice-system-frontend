@@ -1,3 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="transparent" />
+  <text
+    x="16"
+    y="24"
+    text-anchor="middle"
+    font-family="Inter, Arial, sans-serif"
+    font-size="24"
+    font-weight="700"
+    letter-spacing="-1"
+    fill="#465db5"
+  >L</text>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      text { fill: #8da1ec; }
+    }
+  </style>
 </svg>
