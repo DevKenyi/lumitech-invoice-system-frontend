@@ -70,7 +70,7 @@ function OnboardingBanner() {
   const percent = Math.round((doneCount / STEPS.length) * 100);
 
   return (
-    <div className="mx-3 sm:mx-6 mt-4 bg-white dark:bg-slate-800 border border-blue-100 dark:border-blue-900/60 rounded-2xl shadow-sm overflow-hidden">
+    <div className="ll-dashboard-onboarding mx-3 sm:mx-6 mt-4 bg-white dark:bg-slate-800 border border-blue-100 dark:border-blue-900/60 rounded-2xl shadow-sm overflow-hidden">
 
       {/* Progress bar */}
       <div className="h-1 bg-slate-100 dark:bg-slate-700">

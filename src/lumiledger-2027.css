@@ -1,0 +1,522 @@
+/*
+ * LumiLedger 2027 visual layer.
+ * Kept separate from component and utility styles so the redesign can be
+ * rolled back without touching the application's data or interaction code.
+ */
+:root {
+  --ll-canvas: #f6f7f5;
+  --ll-surface: #ffffff;
+  --ll-surface-muted: #f1f3f2;
+  --ll-ink: #18232f;
+  --ll-muted: #64717d;
+  --ll-subtle: #89939d;
+  --ll-border: #e3e7e8;
+  --ll-brand: #465db5;
+  --ll-brand-hover: #3b509f;
+  --ll-brand-soft: #edf0fa;
+  --ll-radius: 11px;
+}
+
+.dark {
+  --ll-canvas: #111820;
+  --ll-surface: #19232d;
+  --ll-surface-muted: #202b36;
+  --ll-ink: #edf1f4;
+  --ll-muted: #a0acb7;
+  --ll-subtle: #7f8b96;
+  --ll-border: #2b3742;
+  --ll-brand: #8da1ec;
+  --ll-brand-hover: #a4b3f1;
+  --ll-brand-soft: #27324b;
+}
+
+.ll-shell {
+  min-height: 100vh;
+  color: var(--ll-ink);
+  background: var(--ll-canvas) !important;
+  font-family: Inter, Geist, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+.ll-shell main {
+  padding: 28px 32px !important;
+}
+
+.ll-shell h1 {
+  color: var(--ll-ink) !important;
+  font-size: clamp(1.35rem, 1.7vw, 1.65rem) !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.ll-shell h2,
+.ll-shell h3 {
+  letter-spacing: -0.012em;
+}
+
+.ll-shell [class~="text-slate-900"],
+.ll-shell [class~="text-slate-800"] {
+  color: var(--ll-ink) !important;
+}
+
+.ll-shell [class~="text-slate-700"],
+.ll-shell [class~="text-slate-600"],
+.ll-shell [class~="text-slate-500"] {
+  color: var(--ll-muted) !important;
+}
+
+.ll-shell [class~="text-slate-400"] {
+  color: var(--ll-subtle) !important;
+}
+
+.dark .ll-shell [class~="dark:text-white"],
+.dark .ll-shell [class~="dark:text-slate-100"],
+.dark .ll-shell [class~="dark:text-slate-200"] {
+  color: var(--ll-ink) !important;
+}
+
+.dark .ll-shell [class~="dark:text-slate-300"],
+.dark .ll-shell [class~="dark:text-slate-400"] {
+  color: var(--ll-muted) !important;
+}
+
+.ll-shell [class~="bg-white"],
+.ll-shell [class~="bg-white/80"],
+.ll-shell [class~="bg-white/90"] {
+  background-color: var(--ll-surface) !important;
+}
+
+.ll-shell [class~="bg-slate-50"],
+.ll-shell [class~="bg-slate-50/50"],
+.ll-shell [class~="bg-slate-100"] {
+  background-color: var(--ll-surface-muted) !important;
+}
+
+.ll-shell [class~="bg-blue-600"],
+.ll-shell [class~="bg-indigo-600"] {
+  background-color: var(--ll-brand) !important;
+}
+
+.ll-shell [class~="text-blue-600"],
+.ll-shell [class~="text-indigo-600"] {
+  color: var(--ll-brand) !important;
+}
+
+.dark .ll-shell [class~="dark:bg-slate-900"],
+.dark .ll-shell [class~="dark:bg-slate-900/90"],
+.dark .ll-shell [class~="dark:bg-slate-800"],
+.dark .ll-shell [class~="dark:bg-slate-800/80"] {
+  background-color: var(--ll-surface) !important;
+}
+
+.dark .ll-shell [class~="dark:bg-slate-800/50"],
+.dark .ll-shell [class~="dark:bg-slate-700"],
+.dark .ll-shell [class~="dark:bg-slate-700/50"],
+.dark .ll-shell [class~="dark:bg-slate-700/40"] {
+  background-color: var(--ll-surface-muted) !important;
+}
+
+.ll-shell [class*="border-slate-200"],
+.ll-shell [class*="border-slate-100"],
+.ll-shell [class*="border-slate-300"] {
+  border-color: var(--ll-border) !important;
+}
+
+.dark .ll-shell [class*="dark:border-slate-"] {
+  border-color: var(--ll-border) !important;
+}
+
+.ll-shell [class*="rounded-2xl"],
+.ll-shell [class*="rounded-xl"] {
+  border-radius: var(--ll-radius) !important;
+}
+
+.ll-shell [class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.ll-shell [class*="bg-gradient-to"] {
+  background-image: none !important;
+  background-color: var(--ll-brand-soft) !important;
+}
+
+.ll-shell [class*="bg-gradient-to"] svg {
+  color: var(--ll-brand) !important;
+}
+
+.ll-shell button[class*="bg-gradient-to"] svg,
+.ll-shell a[class*="bg-gradient-to"] svg {
+  color: #ffffff !important;
+}
+
+.ll-shell [class*="min-h-screen"][class*="bg-gradient-to"] {
+  background: var(--ll-canvas) !important;
+}
+
+.ll-shell [class*="shadow-sm"],
+.ll-shell [class*="shadow-md"],
+.ll-shell [class*="shadow-lg"],
+.ll-shell [class*="shadow-xl"] {
+  box-shadow: 0 1px 2px rgb(20 31 42 / 5%) !important;
+}
+
+.ll-shell [class*="hover:scale-"],
+.ll-shell [class*="active:scale-"] {
+  transform: none !important;
+}
+
+.ll-shell button,
+.ll-shell a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ll-shell :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ll-brand) 65%, white) !important;
+  outline-offset: 2px;
+}
+
+.ll-shell button[class*="bg-gradient"],
+.ll-shell a[class*="bg-gradient"] {
+  background-image: none !important;
+  background-color: var(--ll-brand) !important;
+  box-shadow: none !important;
+}
+
+.ll-shell button[class*="bg-gradient"]:hover,
+.ll-shell a[class*="bg-gradient"]:hover {
+  background-color: var(--ll-brand-hover) !important;
+}
+
+.ll-shell main input:not([type="checkbox"]):not([type="radio"]),
+.ll-shell main select,
+.ll-shell main textarea {
+  min-height: 38px;
+  border-color: var(--ll-border) !important;
+  border-radius: 8px !important;
+  background-color: var(--ll-surface) !important;
+  color: var(--ll-ink) !important;
+  box-shadow: none !important;
+}
+
+.ll-shell main input::placeholder,
+.ll-shell main textarea::placeholder {
+  color: var(--ll-subtle) !important;
+}
+
+.ll-shell main table {
+  border-collapse: collapse;
+  color: var(--ll-ink);
+}
+
+.ll-shell main thead th {
+  background-color: var(--ll-surface-muted) !important;
+  color: var(--ll-muted) !important;
+  font-size: 0.68rem !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.055em;
+}
+
+.ll-shell main tbody tr {
+  border-color: var(--ll-border) !important;
+}
+
+.ll-shell main tbody tr:hover {
+  background-color: var(--ll-surface-muted) !important;
+}
+
+/* Shared application navigation */
+.ll-sidebar {
+  width: 264px;
+  flex: 0 0 auto;
+  background: var(--ll-surface) !important;
+  border-color: var(--ll-border) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.ll-sidebar[class~="w-16"] {
+  width: 64px;
+}
+
+.ll-sidebar nav {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd1d4 transparent;
+}
+
+.ll-sidebar a[class*="bg-gradient-to-r"] {
+  background: var(--ll-brand-soft) !important;
+  color: var(--ll-brand) !important;
+  box-shadow: inset 2px 0 0 var(--ll-brand) !important;
+}
+
+.ll-sidebar a[class*="bg-gradient-to-r"] span {
+  color: var(--ll-brand) !important;
+}
+
+.ll-sidebar a[class*="bg-gradient-to-r"] svg {
+  color: var(--ll-brand) !important;
+}
+
+.ll-sidebar nav a,
+.ll-sidebar nav button {
+  border-radius: 8px !important;
+}
+
+.ll-sidebar nav a:not([class*="bg-gradient-to-r"]):hover,
+.ll-sidebar nav button:hover {
+  background-color: var(--ll-surface-muted) !important;
+}
+
+.ll-sidebar nav button[class*="uppercase"] {
+  letter-spacing: 0.07em;
+}
+
+/* Dashboard keeps its current live data while placing the key accounts first. */
+.ll-dashboard {
+  display: flex !important;
+  flex-direction: column;
+  gap: 20px !important;
+}
+
+.ll-dashboard > * {
+  margin-top: 0 !important;
+}
+
+.ll-dashboard-heading { order: -30; }
+.ll-dashboard-onboarding { order: -29; margin-left: 0 !important; margin-right: 0 !important; }
+.ll-dashboard-brief { order: -28; }
+.ll-dashboard-outstanding { order: -27; }
+.ll-dashboard-summary { order: -26; }
+.ll-dashboard-shortcuts { order: -25; }
+.ll-dashboard-chart { order: -24; }
+.ll-dashboard-tables { order: -23; }
+.ll-dashboard-assistant { order: -22; }
+.ll-dashboard-quotes { order: -21; }
+.ll-dashboard-payroll { order: -20; }
+.ll-dashboard-food { order: -19; }
+
+.ll-dashboard-heading {
+  align-items: end;
+  padding-bottom: 3px;
+}
+
+.ll-dashboard-heading h1 {
+  font-size: clamp(1.55rem, 2vw, 1.9rem) !important;
+}
+
+.ll-dashboard-outstanding {
+  background: #edf1f8 !important;
+  border: 1px solid #dce3ed;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+  padding: 18px 20px !important;
+}
+
+.ll-dashboard-brief {
+  background: #eef1f5 !important;
+  border: 1px solid #e0e5eb;
+  box-shadow: none !important;
+}
+
+.ll-dashboard-onboarding .h-full[class*="bg-gradient"] {
+  background: var(--ll-brand) !important;
+}
+
+.ll-dashboard-brief [class~="text-white"],
+.ll-dashboard-brief [class~="text-blue-50"] {
+  color: #243244 !important;
+}
+
+.ll-dashboard-brief [class~="text-blue-200"],
+.ll-dashboard-brief [class~="text-blue-300"] {
+  color: #64748b !important;
+}
+
+.dark .ll-dashboard-brief {
+  background: #202b38 !important;
+  border-color: var(--ll-border);
+}
+
+.dark .ll-dashboard-brief [class~="text-white"],
+.dark .ll-dashboard-brief [class~="text-blue-50"] {
+  color: var(--ll-ink) !important;
+}
+
+.ll-dashboard-outstanding > div:first-child {
+  display: none;
+}
+
+.ll-dashboard-outstanding p:first-child {
+  color: #566579 !important;
+}
+
+.ll-dashboard-outstanding p:nth-child(2) {
+  color: #1c2c40 !important;
+  font-size: clamp(1.55rem, 2.4vw, 2rem) !important;
+  font-weight: 650 !important;
+}
+
+.ll-dashboard-outstanding p:nth-child(3) {
+  color: #687788 !important;
+}
+
+.ll-dashboard-outstanding a {
+  color: var(--ll-brand) !important;
+  border: 1px solid #d5dcec;
+  background: #fff !important;
+  font-weight: 600 !important;
+}
+
+.dark .ll-dashboard-outstanding {
+  background: #202b38 !important;
+  border-color: var(--ll-border);
+}
+
+.dark .ll-dashboard-outstanding p:nth-child(2) {
+  color: var(--ll-ink) !important;
+}
+
+.ll-dashboard-summary {
+  gap: 12px !important;
+}
+
+.ll-dashboard-summary > div {
+  padding: 17px !important;
+}
+
+.ll-dashboard-summary [class*="shrink-0"][class*="shadow-sm"] {
+  background: var(--ll-brand-soft) !important;
+  box-shadow: none !important;
+}
+
+.ll-dashboard-summary [class*="shrink-0"][class*="shadow-sm"] svg {
+  color: var(--ll-brand) !important;
+}
+
+.ll-dashboard-chart,
+.ll-dashboard-tables > div {
+  border-radius: 11px !important;
+  box-shadow: none !important;
+}
+
+.ll-dashboard-chart > div:first-child > div {
+  background: var(--ll-brand-soft) !important;
+  box-shadow: none !important;
+}
+
+.ll-dashboard-chart > div:first-child svg {
+  color: var(--ll-brand) !important;
+}
+
+.ll-dashboard-assistant {
+  border-left: 2px solid var(--ll-brand) !important;
+}
+
+.ll-dashboard-assistant > div:first-child > div {
+  background: var(--ll-brand-soft) !important;
+}
+
+.ll-dashboard-assistant > div:first-child svg {
+  color: var(--ll-brand) !important;
+}
+
+/* Ask Lumi stays close at hand without competing with the finance workspace. */
+.ll-assistant-trigger {
+  right: 22px !important;
+  gap: 0 !important;
+  overflow: hidden;
+  border: 1px solid var(--ll-border) !important;
+  border-radius: 10px !important;
+  background: var(--ll-surface) !important;
+  box-shadow: 0 5px 20px rgb(20 31 42 / 12%) !important;
+}
+
+.ll-assistant-trigger-button {
+  padding: 10px 10px 10px 12px !important;
+  color: var(--ll-ink) !important;
+}
+
+.ll-assistant-trigger-button span {
+  color: var(--ll-ink) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+}
+
+.ll-assistant-trigger svg {
+  color: var(--ll-brand) !important;
+}
+
+.ll-assistant-trigger > button:last-child {
+  margin-right: 4px !important;
+  color: var(--ll-subtle) !important;
+}
+
+.ll-assistant-trigger > button:last-child:hover {
+  background: var(--ll-surface-muted) !important;
+  color: var(--ll-ink) !important;
+}
+
+.ll-assistant-panel {
+  background: var(--ll-surface) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 16px 48px rgb(20 31 42 / 20%) !important;
+}
+
+.ll-assistant-panel > div:first-child {
+  background: #1c2836 !important;
+}
+
+@media (min-width: 640px) {
+  .ll-assistant-panel {
+    inset: auto 24px 24px auto !important;
+    width: min(390px, calc(100vw - 32px)) !important;
+    height: min(620px, calc(100vh - 48px)) !important;
+    border: 1px solid var(--ll-border) !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .ll-shell main {
+    padding: 22px 20px !important;
+  }
+
+  .ll-sidebar {
+    width: 264px;
+  }
+}
+
+@media (max-width: 639px) {
+  .ll-shell main {
+    padding: 18px 14px !important;
+  }
+
+  .ll-dashboard {
+    gap: 16px !important;
+  }
+
+  .ll-dashboard-heading {
+    align-items: stretch;
+  }
+
+  .ll-dashboard-outstanding {
+    padding: 16px !important;
+  }
+
+  .ll-assistant-trigger {
+    right: 12px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ll-shell *,
+  .ll-shell *::before,
+  .ll-shell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

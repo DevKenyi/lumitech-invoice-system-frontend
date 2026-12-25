@@ -29,7 +29,7 @@ export default function DailyBrief() {
   if (dismissed || !brief || brief.items.length === 0) return null;
 
   return (
-    <div className="bg-gradient-to-r from-indigo-500 to-blue-600 rounded-xl shadow-md shadow-blue-500/20 px-4 py-3">
+    <div className="ll-dashboard-brief bg-gradient-to-r from-indigo-500 to-blue-600 rounded-xl shadow-md shadow-blue-500/20 px-4 py-3">
       {/* Greeting row */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">

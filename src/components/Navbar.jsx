@@ -535,7 +535,7 @@ function Navbar({ onClose }) {
   ];
 
   return (
-    <aside className={`h-screen sticky top-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-r border-slate-200/60 dark:border-slate-700/60 flex flex-col transition-all duration-300 ${effectiveCollapsed ? "w-16" : "w-64"}`}>
+    <aside className={`ll-sidebar h-screen sticky top-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-r border-slate-200/60 dark:border-slate-700/60 flex flex-col transition-all duration-300 ${effectiveCollapsed ? "w-16" : "w-64"}`}>
       {searchOpen && <CommandPalette items={paletteItems} onClose={() => setSearchOpen(false)} />}
 
       {/* Logo & Toggle */}

@@ -419,13 +419,13 @@ export default function AiChat() {
       {/* Floating trigger button */}
       {!open && !hidden && (
         <div
-          className="fixed right-5 z-50 flex items-center gap-1 rounded-full bg-slate-900 border border-slate-700/60 shadow-xl shadow-slate-900/30 hover:shadow-2xl hover:shadow-slate-900/40 transition-shadow duration-150"
+          className="ll-assistant-trigger fixed right-5 z-50 flex items-center gap-1 rounded-full bg-slate-900 border border-slate-700/60 shadow-xl shadow-slate-900/30 hover:shadow-2xl hover:shadow-slate-900/40 transition-shadow duration-150"
           style={{ bottom: "calc(1.5rem + env(safe-area-inset-bottom))" }}
         >
           <button
             onClick={() => setOpen(true)}
             aria-label="Ask Lumi AI"
-            className="flex items-center gap-2 pl-4 pr-2 py-3 hover:scale-105 active:scale-95 transition-transform duration-150"
+            className="ll-assistant-trigger-button flex items-center gap-2 pl-4 pr-2 py-3 hover:scale-105 active:scale-95 transition-transform duration-150"
           >
             <LumiSparkIcon size={16} className="text-amber-400 shrink-0" />
             <span className="text-sm font-semibold text-white">Ask Lumi</span>
@@ -447,7 +447,7 @@ export default function AiChat() {
       {/* Chat window — full screen on mobile, floating panel on desktop */}
       {open && (
         <div
-          className="
+            className="ll-assistant-panel
             fixed z-50 flex flex-col bg-white dark:bg-slate-900
             sm:inset-auto sm:bottom-6 sm:right-5 sm:w-96 sm:h-[600px]
             sm:rounded-2xl sm:shadow-2xl sm:border sm:border-slate-200 sm:dark:border-slate-700

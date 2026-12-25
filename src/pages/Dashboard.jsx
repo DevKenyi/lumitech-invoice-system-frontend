@@ -180,13 +180,13 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="space-y-6 sm:space-y-8">
+    <div className="ll-dashboard space-y-6 sm:space-y-8">
       <TourOverlay />
       {!isAccountant && <OnboardingBanner />}
       <DailyBrief />
 
       {/* AI Accountant prompt bar */}
-      <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm">
+      <div className="ll-dashboard-assistant bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm">
         <div className="flex items-center gap-2 mb-3">
           <div className="w-6 h-6 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shrink-0">
             <Sparkles className="w-3 h-3 text-white" />
@@ -236,7 +236,7 @@ const Dashboard = () => {
 
       {/* Quote Intelligence Widget */}
       {pendingQuotes.length > 0 && (
-        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm">
+        <div className="ll-dashboard-quotes bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm">
           <div className="flex items-center gap-2 mb-3">
             <div className="w-6 h-6 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shrink-0">
               <FileText className="w-3 h-3 text-white" />
@@ -320,7 +320,7 @@ const Dashboard = () => {
 
       {/* Payroll & Flutterwave Widget */}
       {(walletBalance || employeeCount != null) && (
-        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm">
+        <div className="ll-dashboard-payroll bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shrink-0">
@@ -377,7 +377,7 @@ const Dashboard = () => {
 
       {/* Food POS Intelligence Widget */}
       {foodStats && foodStats.thisMonthOrders > 0 && (
-        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm space-y-4">
+        <div className="ll-dashboard-food bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm space-y-4">
           {/* Header row */}
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded-full bg-gradient-to-br from-orange-400 to-rose-500 flex items-center justify-center shrink-0">
@@ -483,7 +483,7 @@ const Dashboard = () => {
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="ll-dashboard-heading flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
             {orgName || "Dashboard"}
@@ -504,7 +504,7 @@ const Dashboard = () => {
 
       {/* Outstanding hero card */}
       {dashboard.summary.outstanding > 0 && (
-        <div className="relative bg-gradient-to-br from-rose-500 to-rose-600 rounded-2xl p-6 shadow-xl shadow-rose-500/30 overflow-hidden">
+        <div className="ll-dashboard-outstanding relative bg-gradient-to-br from-rose-500 to-rose-600 rounded-2xl p-6 shadow-xl shadow-rose-500/30 overflow-hidden">
           <div className="absolute -top-6 -right-6 w-32 h-32 bg-white/10 rounded-full pointer-events-none" />
           <div className="absolute -bottom-8 -left-4 w-24 h-24 bg-white/5 rounded-full pointer-events-none" />
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -531,7 +531,7 @@ const Dashboard = () => {
       )}
 
       {/* Capital Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <div className="ll-dashboard-summary grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         <StatCard
           title={capitalLabel("injected")}
           value={fmt(dashboard.summary.totalLoaned)}
@@ -557,7 +557,7 @@ const Dashboard = () => {
 
       {/* Accountant: quick access shortcuts */}
       {isAccountant && (
-        <div className="grid grid-cols-3 gap-3">
+        <div className="ll-dashboard-shortcuts grid grid-cols-3 gap-3">
           {[
             { to: "/accounting/entries",                 label: "Journal Entries",  icon: BookOpenCheck, color: "text-blue-600" },
             { to: "/accounting/reports/balance-sheet",   label: "Balance Sheet",    icon: LayoutList,    color: "text-purple-600" },
@@ -576,7 +576,7 @@ const Dashboard = () => {
       )}
 
       {/* Chart */}
-      <div className="bg-white/80 backdrop-blur-sm dark:bg-slate-800/80 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-4 sm:p-6">
+      <div className="ll-dashboard-chart bg-white/80 backdrop-blur-sm dark:bg-slate-800/80 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-4 sm:p-6">
         <div className="flex items-center gap-2 mb-4 sm:mb-6">
           <div className="p-2 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg shadow-md">
             <BarChart3 className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
@@ -601,7 +601,7 @@ const Dashboard = () => {
       </div>
 
       {/* Tables */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="ll-dashboard-tables grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Recent Payments */}
         <div className="bg-white/80 backdrop-blur-sm dark:bg-slate-800/80 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
           <div className="px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between">
