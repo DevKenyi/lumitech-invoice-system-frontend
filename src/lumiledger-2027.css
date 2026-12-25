@@ -15,6 +15,9 @@
   --ll-brand-hover: #3b509f;
   --ll-brand-soft: #edf0fa;
   --ll-radius: 11px;
+  --ll-chart-grid: #e9edef;
+  --ll-chart-axis: #7b8791;
+  --ll-chart-crosshair: #f3f5f6;
 }
 
 .ll-wordmark {
@@ -49,6 +52,9 @@
   --ll-brand: #8da1ec;
   --ll-brand-hover: #a4b3f1;
   --ll-brand-soft: #27324b;
+  --ll-chart-grid: #2d3943;
+  --ll-chart-axis: #9aa6b0;
+  --ll-chart-crosshair: #25313b;
 }
 
 .ll-shell {
@@ -246,6 +252,114 @@
 
 .ll-shell main tbody tr:hover {
   background-color: var(--ll-surface-muted) !important;
+}
+
+/* Shared Recharts styling for dashboard, reports, and finance modules. */
+.ll-shell .recharts-wrapper {
+  font-family: Inter, Geist, ui-sans-serif, system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.ll-shell .recharts-cartesian-grid-horizontal line {
+  stroke: var(--ll-chart-grid) !important;
+  stroke-dasharray: 2 4 !important;
+}
+
+.ll-shell .recharts-cartesian-grid-vertical line {
+  stroke: var(--ll-chart-crosshair) !important;
+}
+
+.ll-shell .recharts-cartesian-axis-line {
+  stroke: var(--ll-border) !important;
+}
+
+.ll-shell .recharts-cartesian-axis-tick-line {
+  stroke: transparent !important;
+}
+
+.ll-shell .recharts-cartesian-axis-tick-value {
+  fill: var(--ll-chart-axis) !important;
+  font-size: 10px !important;
+  font-weight: 450;
+}
+
+.ll-shell .recharts-legend-item-text {
+  color: var(--ll-muted) !important;
+  font-size: 11px !important;
+}
+
+.ll-shell .recharts-tooltip-wrapper .recharts-default-tooltip {
+  min-width: 116px;
+  padding: 9px 11px !important;
+  border: 1px solid var(--ll-border) !important;
+  border-radius: 9px !important;
+  background: var(--ll-surface) !important;
+  box-shadow: 0 6px 18px rgb(20 31 42 / 10%) !important;
+  color: var(--ll-ink) !important;
+}
+
+.ll-shell .recharts-tooltip-label {
+  margin-bottom: 5px !important;
+  color: var(--ll-ink) !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+}
+
+.ll-shell .recharts-tooltip-item {
+  padding-top: 2px !important;
+  color: var(--ll-muted) !important;
+  font-size: 11px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.ll-shell .recharts-tooltip-cursor {
+  fill: var(--ll-chart-crosshair) !important;
+  opacity: 0.8;
+}
+
+.ll-shell .recharts-active-dot circle {
+  stroke: var(--ll-surface) !important;
+  stroke-width: 2px !important;
+}
+
+.ll-shell .recharts-wrapper [fill="#3b82f6"] {
+  fill: var(--ll-brand) !important;
+}
+
+.ll-shell .recharts-wrapper [stroke="#3b82f6"] {
+  stroke: var(--ll-brand) !important;
+}
+
+.ll-shell .recharts-wrapper [fill="#10b981"] {
+  fill: #458a72 !important;
+}
+
+.ll-shell .recharts-wrapper [stroke="#10b981"] {
+  stroke: #458a72 !important;
+}
+
+.ll-shell .recharts-wrapper [fill="#f59e0b"] {
+  fill: #b77d32 !important;
+}
+
+.ll-shell .recharts-wrapper [stroke="#f59e0b"] {
+  stroke: #b77d32 !important;
+}
+
+.ll-shell .recharts-wrapper [fill="#f97316"] {
+  fill: #bc7142 !important;
+}
+
+.ll-shell .recharts-wrapper [stroke="#f97316"] {
+  stroke: #bc7142 !important;
+}
+
+.ll-shell .recharts-wrapper [fill="#6366f1"] {
+  fill: #6860a9 !important;
+}
+
+.ll-shell .recharts-wrapper [stroke="#6366f1"] {
+  stroke: #6860a9 !important;
 }
 
 /* Shared application navigation */

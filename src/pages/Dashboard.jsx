@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
-  AreaChart, Area, LineChart, Line,
+  AreaChart, Area, LineChart, Line, Cell,
 } from "recharts";
 import { TrendingDown, ShoppingBag, Utensils } from "lucide-react";
 import { getUserType, capitalLabel, USER_TYPES } from "../utils/userType";
@@ -427,8 +427,8 @@ const Dashboard = () => {
                   margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
                   <defs>
                     <linearGradient id="foodGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#f97316" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#f97316" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#465db5" stopOpacity={0.2} />
+                      <stop offset="95%" stopColor="#465db5" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
@@ -438,7 +438,7 @@ const Dashboard = () => {
                     formatter={(v, name) => name === "revenue" ? [fmt(v), "Revenue"] : [v, "Orders"]}
                     contentStyle={{ fontSize: 11, borderRadius: "0.5rem", border: "1px solid #e2e8f0" }}
                   />
-                  <Area type="monotone" dataKey="revenue" stroke="#f97316" strokeWidth={2} fill="url(#foodGrad)" dot={false} />
+                  <Area type="monotone" dataKey="revenue" stroke="#465db5" strokeWidth={2.5} fill="url(#foodGrad)" dot={false} activeDot={{ r: 4, strokeWidth: 2 }} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -460,7 +460,7 @@ const Dashboard = () => {
                     formatter={(v, name) => name === "qty" ? [v, "Qty sold"] : [fmt(v), "Revenue"]}
                     contentStyle={{ fontSize: 11, borderRadius: "0.5rem", border: "1px solid #e2e8f0" }}
                   />
-                  <Bar dataKey="qty" fill="#f97316" radius={[0, 4, 4, 0]} label={{ position: "right", fontSize: 10, fill: "#94a3b8", formatter: v => `${v} sold` }} />
+                  <Bar dataKey="qty" fill="#465db5" radius={[0, 4, 4, 0]} barSize={18} label={{ position: "right", fontSize: 10, fill: "#77838d", formatter: v => `${v} sold` }} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -595,7 +595,9 @@ const Dashboard = () => {
               contentStyle={{ backgroundColor: "rgba(255,255,255,0.9)", backdropFilter: "blur(4px)", border: "1px solid #e2e8f0", borderRadius: "0.75rem", fontSize: "12px" }}
             />
             <Legend wrapperStyle={{ fontSize: "12px" }} />
-            <Bar dataKey="value" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="value" radius={[4, 4, 0, 0]} barSize={38}>
+              {chartData.map(entry => <Cell key={entry.name} fill={entry.fill} />)}
+            </Bar>
           </BarChart>
         </ResponsiveContainer>
       </div>
