@@ -182,8 +182,6 @@ function InvoiceList() {
           <Icon className="w-4 h-4 text-white" />
         </div>
       </div>
-      {/* Subtle gradient overlay */}
-      <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/50 to-transparent pointer-events-none" />
     </div>
   );
 
