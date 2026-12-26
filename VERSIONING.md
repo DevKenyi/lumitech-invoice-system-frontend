@@ -8,7 +8,7 @@ The current frontend release is **V1.0.0**. Release numbers follow `MAJOR.MINOR.
 - **MINOR** (`V1.1.0`): use for new capabilities that remain compatible with existing workflows and stored data.
 - **PATCH** (`V1.0.1`): use for compatible bug, security, accessibility, performance, or visual fixes.
 
-Each production release must have a completed build, verification of the affected user workflows, and a matching entry at the top of the in-app **What's new** feed. Keep `package.json` and `package-lock.json` aligned. For Android releases, keep `versionName` aligned with the displayed release and increase `versionCode` for every store upload.
+The current version appears in the app sidebar, and each production release must have a matching entry at the top of the in-app **What's new** feed. The sidebar reads from `package.json`; keep `package-lock.json` aligned. Each release also needs a completed build and verification of the affected user workflows. For Android releases, keep `versionName` aligned with the displayed release and increase `versionCode` for every store upload.
 
 ## Upgrade conditions
 

@@ -11,6 +11,7 @@ import {
   Tag, ShoppingBag, UtensilsCrossed, Search, Gift, Monitor, Zap, Wheat, Network,
 } from "lucide-react";
 import { useState, useEffect, useRef, useCallback } from "react";
+import { version as appVersion } from "../../package.json";
 import api, { getUserFromToken } from "../services/api";
 import { getUserType, setUserType, getRegisteredAs, USER_TYPES, paymentLabel } from "../utils/userType";
 import posthog from 'posthog-js';
@@ -856,6 +857,13 @@ function Navbar({ onClose }) {
           <LogOut size={18} />
           {!effectiveCollapsed && <span className="text-sm font-medium">Logout</span>}
         </button>
+
+        {!effectiveCollapsed && (
+          <div className="flex items-center justify-between px-3 pt-2 text-[11px] text-slate-500 dark:text-slate-400">
+            <span>Version</span>
+            <span className="font-medium tracking-wide">V{appVersion}</span>
+          </div>
+        )}
       </div>
     </aside>
   );
