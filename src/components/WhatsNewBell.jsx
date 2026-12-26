@@ -78,6 +78,11 @@ export default function WhatsNewBell({ align = "right" }) {
                     {entry.date}
                   </span>
                 </div>
+                {entry.version && (
+                  <span className="mt-1 inline-flex rounded-md bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
+                    {entry.version}
+                  </span>
+                )}
                 <ul className="mt-1.5 space-y-1">
                   {entry.bullets.map((b, i) => (
                     <li

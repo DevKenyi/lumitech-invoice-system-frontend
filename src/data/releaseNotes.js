@@ -7,6 +7,16 @@
 
 const releaseNotes = [
   {
+    date: "2026-12-26",
+    version: "V1.0.0",
+    title: "A clearer LumiLedger",
+    bullets: [
+      "A consistent, calmer visual system now carries across the dashboard and core finance screens.",
+      "The dashboard charts make revenue movement and business performance easier to read.",
+      "The landing, sign-in, and sign-up pages have a refreshed look, with cleaner navigation, forms, and tables throughout.",
+    ],
+  },
+  {
     date: "2026-12-23",
     title: "End-of-day cash reconciliation for Food POS",
     bullets: [
