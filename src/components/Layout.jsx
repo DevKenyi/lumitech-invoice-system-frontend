@@ -8,6 +8,7 @@ import NotificationBell from "./NotificationBell";
 import WhatsNewBell from "./WhatsNewBell";
 import AiChat from "./AiChat";
 import LumiWordmark from "./LumiWordmark";
+import Year2027Experience from "./Year2027Experience";
 import { Menu, Lock, Search } from "lucide-react";
 import api from "../services/api";
 
@@ -183,6 +184,7 @@ function Layout({ children }) {
       </div>
 
       {location.pathname !== "/pos/food" && <AiChat />}
+      <Year2027Experience />
     </div>
   );
 }
