@@ -22,7 +22,7 @@ const testimonials = [
 export default function TestimonialsSection() {
   const [ref, inView] = useInView();
   return (
-    <section className="py-24 bg-[#0a0a0f]">
+    <section className="ll-section--testimonials py-24 bg-[#0a0a0f]">
       <div ref={ref} className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
           <div className="flex items-center justify-center gap-1 mb-5">

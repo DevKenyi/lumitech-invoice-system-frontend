@@ -3,60 +3,78 @@ import { Link } from "react-router-dom";
 import { ChevronRight, Menu, X as XIcon } from "lucide-react";
 import LumiWordmark from "../LumiWordmark";
 
+const LINKS = [
+  { label: "Platform", href: "/#features" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "Pricing", href: "/#pricing" },
+];
+
 export default function LandingNav() {
   const [open, setOpen] = useState(false);
+
+  const startFree = () => {
+    if (window.fbq) window.fbq("track", "Lead", { content_name: "nav_cta" });
+  };
+
   return (
-    <nav className="ll-landing-nav sticky top-0 z-50 bg-[#0a0a0f]/90 backdrop-blur-xl border-b border-white/8">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2.5">
+    <nav className="ll-landing-nav sticky top-0 z-50 border-b bg-white">
+      <div className="ll-nav-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-5">
+        <Link to="/" className="flex items-center shrink-0" aria-label="LumiLedger home">
           <LumiWordmark className="text-lg" />
         </Link>
 
-        <div className="hidden md:flex items-center gap-7">
-          <a href="/#how-it-works"   className="text-sm font-medium text-slate-400 hover:text-white transition">How It Works</a>
-          <a href="/#features"       className="text-sm font-medium text-slate-400 hover:text-white transition">Features</a>
-          <a href="/#pricing"        className="text-sm font-medium text-slate-400 hover:text-white transition">Pricing</a>
-          <Link to="/pricing"        className="text-sm font-medium text-slate-400 hover:text-white transition">Plans & FAQ</Link>
-          <Link to="/for-accountants" className="text-sm font-medium text-slate-400 hover:text-white transition">For Accountants</Link>
+        <div className="ll-nav-links hidden lg:flex items-center gap-6">
+          {LINKS.map(item => (
+            <a key={item.label} href={item.href} className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
+              {item.label}
+            </a>
+          ))}
+          <Link to="/pricing" className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
+            Plans &amp; FAQ
+          </Link>
+          <Link to="/for-accountants" className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
+            For accountants
+          </Link>
         </div>
 
-        <div className="flex items-center gap-3">
-          <Link to="/login" className="text-sm font-medium text-slate-400 hover:text-white transition hidden sm:block">
-            Login
+        <div className="flex items-center gap-3 shrink-0">
+          <Link to="/login" className="hidden sm:inline-flex text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
+            Sign in
           </Link>
-          <Link to="/register" onClick={() => window.fbq && window.fbq('track', 'Lead', { content_name: 'nav_cta' })} className="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-sm font-bold rounded-xl hover:from-blue-400 hover:to-indigo-500 transition-all shadow-lg shadow-indigo-500/40 hover:shadow-indigo-500/60 hover:scale-[1.03]">
-            Start Free <ChevronRight className="w-3.5 h-3.5" />
+          <Link to="/register" onClick={startFree} className="ll-nav-primary inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-blue-700 text-white text-sm font-semibold transition-colors">
+            Start free <ChevronRight size={15} aria-hidden="true" />
           </Link>
-          <button onClick={() => setOpen(!open)} className="md:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition">
-            {open ? <XIcon className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          <button
+            type="button"
+            onClick={() => setOpen(value => !value)}
+            className="ll-nav-toggle lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            aria-controls="landing-mobile-navigation"
+          >
+            {open ? <XIcon size={19} /> : <Menu size={19} />}
           </button>
         </div>
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-white/8 bg-[#0a0a0f] px-4 py-4 space-y-1">
-          {[
-            { label: "How It Works", href: "/#how-it-works" },
-            { label: "Features",     href: "/#features" },
-            { label: "Pricing",      href: "/#pricing" },
-          ].map(item => (
-            <a key={item.label} href={item.href} onClick={() => setOpen(false)}
-              className="block px-4 py-2.5 text-sm font-medium text-slate-400 hover:text-white hover:bg-white/8 rounded-xl transition">
-              {item.label}
-            </a>
-          ))}
-          <Link to="/pricing" onClick={() => setOpen(false)}
-            className="block px-4 py-2.5 text-sm font-medium text-slate-400 hover:text-white hover:bg-white/8 rounded-xl transition">
-            Plans & FAQ
-          </Link>
-          <Link to="/for-accountants" onClick={() => setOpen(false)}
-            className="block px-4 py-2.5 text-sm font-medium text-slate-400 hover:text-white hover:bg-white/8 rounded-xl transition">
-            For Accountants
-          </Link>
-          <Link to="/login" onClick={() => setOpen(false)}
-            className="block px-4 py-2.5 text-sm font-medium text-slate-400 hover:text-white hover:bg-white/8 rounded-xl transition">
-            Login
-          </Link>
+        <div id="landing-mobile-navigation" className="ll-nav-mobile lg:hidden border-t border-slate-200 bg-white px-4 py-3">
+          <div className="max-w-7xl mx-auto space-y-1">
+            {LINKS.map(item => (
+              <a key={item.label} href={item.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                {item.label}
+              </a>
+            ))}
+            <Link to="/pricing" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+              Plans &amp; FAQ
+            </Link>
+            <Link to="/for-accountants" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+              For accountants
+            </Link>
+            <Link to="/login" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 sm:hidden">
+              Sign in
+            </Link>
+          </div>
         </div>
       )}
     </nav>

@@ -57,7 +57,7 @@ function CapitalCard() {
 
 export default function CapitalSection() {
   return (
-    <section className="py-24 bg-[#0a0a0f]">
+    <section className="ll-section--capital py-24 bg-[#0a0a0f]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>

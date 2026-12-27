@@ -11,7 +11,7 @@ export default function PricingSection() {
   const price = (plan) => annual ? plan.annual : plan.price;
 
   return (
-    <section id="pricing" className="py-24 bg-[#0a0a0f] border-y border-white/8">
+    <section id="pricing" className="ll-section--pricing py-24 bg-[#0a0a0f] border-y border-white/8">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 leading-tight">

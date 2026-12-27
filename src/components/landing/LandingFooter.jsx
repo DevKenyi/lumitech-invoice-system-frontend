@@ -25,7 +25,7 @@ const LINKS = {
 
 export default function LandingFooter() {
   return (
-    <footer className="border-t border-white/8 bg-[#0a0a0f] pt-16 pb-10">
+    <footer className="ll-landing-footer border-t border-white/8 bg-[#0a0a0f] pt-16 pb-10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
           {/* Brand */}

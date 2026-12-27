@@ -51,7 +51,7 @@ const FEATURES = [
 export default function FeaturesSection() {
   const [ref, inView] = useInView();
   return (
-    <section id="features" className="py-24 bg-[#0a0a0f]">
+    <section id="features" className="ll-section--features py-24 bg-[#0a0a0f]">
       <div ref={ref} className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/6 border border-white/10 text-slate-300 text-xs font-semibold rounded-full mb-5">

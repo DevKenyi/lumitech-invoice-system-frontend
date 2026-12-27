@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
-import { ChevronRight, ShieldCheck, ArrowRightLeft, FileInput } from "lucide-react";
+import { ChevronRight, ShieldCheck, ArrowRightLeft, FileInput, BarChart3 } from "lucide-react";
 import useInView from "../../hooks/useInView";
 
 const STEPS = [
   {
     number: "01",
-    emoji: "⚡",
+    icon: FileInput,
     title: "Send your first invoice in 60 seconds",
     desc: "Add your client, type what you sold, hit send. They get a professional invoice by email instantly — with your logo, your amount, and a payment button.",
     detail: "No training. No setup calls. You'll be sending your first invoice before this page finishes loading.",
@@ -14,7 +14,7 @@ const STEPS = [
   },
   {
     number: "02",
-    emoji: "💳",
+    icon: ArrowRightLeft,
     title: "Your client pays — you get notified instantly",
     desc: "They click the link. Pay by card, bank transfer, or mobile money — whichever works for them. The moment money moves, you get a notification.",
     detail: "Paystack and Flutterwave built in. No chasing. No 'I'll pay you later'. Just a paid invoice.",
@@ -23,7 +23,7 @@ const STEPS = [
   },
   {
     number: "03",
-    emoji: "📊",
+    icon: BarChart3,
     title: "Your books update themselves",
     desc: "Every payment automatically hits your P&L, cash flow, and capital recovery tracker. You open your dashboard and the numbers are already there.",
     detail: "No data entry. No spreadsheets. No accountant needed for day-to-day tracking. Just clarity.",
@@ -35,7 +35,7 @@ const STEPS = [
 export default function HowItWorksSection() {
   const [ref, inView] = useInView();
   return (
-    <section id="how-it-works" className="py-24 bg-[#0a0a0f]">
+    <section id="how-it-works" className="ll-section--workflow py-24 bg-[#0a0a0f]">
       <div ref={ref} className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/6 border border-white/10 text-slate-300 text-xs font-semibold rounded-full mb-5">
@@ -55,8 +55,8 @@ export default function HowItWorksSection() {
               className="bg-white/4 border border-white/8 rounded-2xl p-6 hover:bg-white/6 transition-all duration-500"
               style={{ opacity: inView ? 1 : 0, transform: inView ? "translateY(0)" : "translateY(24px)", transitionDelay: `${i * 120}ms` }}
             >
-              <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${s.accent} flex items-center justify-center mb-5 shadow-lg`}>
-                <span className="text-2xl">{s.emoji}</span>
+              <div className={`ll-step-icon w-11 h-11 rounded-xl bg-gradient-to-br ${s.accent} flex items-center justify-center mb-5 shadow-lg`}>
+                <s.icon className="w-5 h-5 text-white" aria-hidden="true" />
               </div>
               <span className={`text-[10px] font-bold uppercase tracking-widest border rounded-full px-2 py-0.5 ${s.badge} mb-3 inline-block`}>
                 Step {s.number}

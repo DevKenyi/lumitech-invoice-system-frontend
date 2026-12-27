@@ -1,6 +1,6 @@
 export default function SocialProofBar() {
   return (
-    <section className="border-y border-white/8 bg-white/3 py-10">
+    <section className="ll-section--proof border-y border-white/8 bg-white/3 py-10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-0 flex-wrap">
 

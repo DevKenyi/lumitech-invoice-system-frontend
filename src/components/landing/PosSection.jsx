@@ -54,7 +54,7 @@ function PhoneMockup() {
   }, [cycle]);
 
   return (
-    <div className="relative w-[260px] mx-auto select-none">
+    <div className="ll-pos-phone relative w-[260px] mx-auto select-none">
       {/* Phone body */}
       <div className="relative bg-slate-900 rounded-[2.5rem] p-2.5 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)] border border-slate-700/60">
         {/* Notch */}
@@ -279,7 +279,7 @@ const BULLETS = [
 
 export default function PosSection() {
   return (
-    <section className="ll-landing-pos py-24 bg-[#0a0a0f] overflow-hidden relative">
+    <section className="ll-landing-pos ll-section--pos py-24 bg-[#0a0a0f] overflow-hidden relative">
       {/* Background glows */}
       <div className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-orange-600/8 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] bg-blue-600/8 rounded-full blur-3xl pointer-events-none" />
