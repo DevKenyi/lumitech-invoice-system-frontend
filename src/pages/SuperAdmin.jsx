@@ -10,6 +10,7 @@ import {
   BookOpen, ExternalLink, Lightbulb, Plus, Edit2, Handshake, Gift,
   Tag, DollarSign, CheckSquare, Clock,
   Monitor, Printer, ChevronRight, Eye, KeyRound, FlaskConical, Loader2, MoreVertical, Network, Webhook,
+  Star,
 } from "lucide-react";
 import Toast from "../components/Toast";
 import ConfirmModal from "../components/ConfirmModal";
@@ -688,6 +689,7 @@ function OrgRow({ org, isOwnOrg, onSuspend, onUnsuspend, onDelete, onPlanChange,
 // ── Tab navigation ─────────────────────────────────────────────────────────────
 const TABS = [
   { id: "overview",      label: "Overview",       icon: Activity },
+  { id: "feedback",      label: "Feedback",       icon: Star },
   { id: "followup",      label: "Follow-up",      icon: Bell },
   { id: "engagement",    label: "Engagement",     icon: TrendingUp },
   { id: "crm",           label: "CRM",            icon: MessageSquare },
@@ -741,6 +743,10 @@ function SuperAdmin() {
   const [showExcluded, setShowExcluded] = useState(false);
   const [engagement, setEngagement]     = useState([]);
   const [engSearch, setEngSearch]       = useState("");
+  const [feedbackRows, setFeedbackRows] = useState([]);
+  const [feedbackLoaded, setFeedbackLoaded] = useState(false);
+  const [feedbackLoading, setFeedbackLoading] = useState(false);
+  const [feedbackError, setFeedbackError] = useState("");
 
   const [tips, setTips] = useState([]);
   const [tipsLoaded, setTipsLoaded] = useState(false);
@@ -947,7 +953,18 @@ function SuperAdmin() {
         .catch(() => showToast("Failed to load convenience fee data.", "error"))
         .finally(() => setConvFeesLoading(false));
     }
-  }, [tab, tipsLoaded, bmsLoaded, referralsLoaded, customBillingLoaded, hardwareLoaded]);
+    if (tab === "feedback" && !feedbackLoaded) {
+      setFeedbackLoading(true);
+      setFeedbackError("");
+      api.get("/api/user-experience/2027/feedback")
+        .then(res => setFeedbackRows(Array.isArray(res.data) ? res.data : []))
+        .catch(err => setFeedbackError(err.response?.data?.message || "Could not load user feedback."))
+        .finally(() => {
+          setFeedbackLoaded(true);
+          setFeedbackLoading(false);
+        });
+    }
+  }, [tab, tipsLoaded, bmsLoaded, referralsLoaded, customBillingLoaded, hardwareLoaded, feedbackLoaded]);
 
   const feeRangeQuery = (r) => r.range === "custom" ? `range=custom&from=${r.from}&to=${r.to}` : `range=${r.range}`;
 
@@ -1207,6 +1224,22 @@ function SuperAdmin() {
     value: c.count,
     fill: { NG: "#10b981", GH: "#3b82f6", ZA: "#f59e0b" }[c.country] ?? "#94a3b8",
   }));
+
+  const feedbackSummary = (() => {
+    const total = feedbackRows.length;
+    const totalRating = feedbackRows.reduce((sum, row) => sum + Number(row.rating || 0), 0);
+    const byRating = feedbackRows.reduce((counts, row) => {
+      const rating = Number(row.rating);
+      if (rating >= 1 && rating <= 5) counts[rating] += 1;
+      return counts;
+    }, { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 });
+    return {
+      total,
+      average: total ? totalRating / total : 0,
+      fiveStar: byRating[5],
+      byRating,
+    };
+  })();
 
   const donutData = dashboard ? [
     { name: "Active",    value: dashboard.activeOrganisations,    fill: "#10b981" },
@@ -1628,6 +1661,114 @@ function SuperAdmin() {
               </table>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* ── FEEDBACK TAB ────────────────────────────────────────────────────── */}
+      {tab === "feedback" && (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-white">2027 experience feedback</h2>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Ratings and comments shared by LumiLedger users.</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setFeedbackLoaded(false)}
+              disabled={feedbackLoading}
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+            >
+              <RefreshCw size={13} className={feedbackLoading ? "animate-spin" : ""} />
+              Refresh ratings
+            </button>
+          </div>
+
+          {feedbackError && (
+            <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300">
+              {feedbackError}
+            </div>
+          )}
+
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800">
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Responses</p>
+              <p className="mt-2 text-2xl font-semibold text-slate-900 dark:text-white">{feedbackSummary.total}</p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800">
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Average rating</p>
+              <div className="mt-2 flex items-center gap-2">
+                <p className="text-2xl font-semibold text-slate-900 dark:text-white">{feedbackSummary.total ? feedbackSummary.average.toFixed(1) : "—"}</p>
+                {feedbackSummary.total > 0 && <span className="text-sm text-slate-400">/ 5</span>}
+              </div>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800">
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">5-star ratings</p>
+              <p className="mt-2 text-2xl font-semibold text-slate-900 dark:text-white">{feedbackSummary.fiveStar}</p>
+            </div>
+          </div>
+
+          <section className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800 sm:p-5">
+            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Rating distribution</h3>
+            <div className="mt-4 max-w-xl space-y-3">
+              {[5, 4, 3, 2, 1].map(stars => {
+                const count = feedbackSummary.byRating[stars];
+                const percent = feedbackSummary.total ? (count / feedbackSummary.total) * 100 : 0;
+                return (
+                  <div key={stars} className="grid grid-cols-[52px_1fr_34px] items-center gap-3">
+                    <span className="inline-flex items-center gap-1 text-xs text-slate-600 dark:text-slate-300">
+                      {stars} <Star size={12} className="fill-amber-400 text-amber-400" />
+                    </span>
+                    <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
+                      <div className="h-full rounded-full bg-amber-400 transition-[width]" style={{ width: `${percent}%` }} />
+                    </div>
+                    <span className="text-right text-xs tabular-nums text-slate-500 dark:text-slate-400">{count}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+            <div className="border-b border-slate-100 px-4 py-3 dark:border-slate-700 sm:px-5">
+              <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Recent responses</h3>
+            </div>
+            {feedbackLoading ? (
+              <div className="flex min-h-36 items-center justify-center gap-3 text-sm text-slate-500 dark:text-slate-400">
+                <Spinner size={4} /> Loading feedback…
+              </div>
+            ) : feedbackRows.length === 0 ? (
+              <div className="px-5 py-12 text-center">
+                <Star className="mx-auto h-6 w-6 text-slate-300 dark:text-slate-600" />
+                <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">No ratings yet</p>
+                <p className="mt-1 text-xs text-slate-400">User feedback will appear here after it is submitted.</p>
+              </div>
+            ) : (
+              <div className="divide-y divide-slate-100 dark:divide-slate-700">
+                {feedbackRows.map(row => (
+                  <article key={row.id} className="px-4 py-4 sm:px-5">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{row.organisationName || "Personal account"}</p>
+                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{row.username}</p>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-0.5" aria-label={`${row.rating} out of 5 stars`}>
+                        {[1, 2, 3, 4, 5].map(star => (
+                          <Star key={star} size={15} className={star <= Number(row.rating) ? "fill-amber-400 text-amber-400" : "text-slate-200 dark:text-slate-600"} />
+                        ))}
+                        <span className="ml-1.5 text-xs font-semibold tabular-nums text-slate-700 dark:text-slate-200">{row.rating}/5</span>
+                      </div>
+                    </div>
+                    <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-6 text-slate-700 dark:text-slate-300">
+                      {row.comment || <span className="italic text-slate-400">No written comment</span>}
+                    </p>
+                    <p className="mt-3 text-[11px] text-slate-400">
+                      {row.createdAt ? new Date(row.createdAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "Date unavailable"}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
         </div>
       )}
 
