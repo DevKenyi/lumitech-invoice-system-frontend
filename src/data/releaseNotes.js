@@ -7,6 +7,14 @@
 
 const releaseNotes = [
   {
+    date: "2026-12-29",
+    title: "Fresh-start option for Restaurant Inventory",
+    bullets: [
+      "Starting a new stock count? Restaurant Inventory → Reports now has a \"Request Fresh Start\" option that wipes your stock history and resets every ingredient to zero, so you can begin the new year with a clean count.",
+      "This permanently deletes your stock movement and purchase history, so it goes through a quick approval step before anything is actually cleared — nothing changes until that's confirmed.",
+    ],
+  },
+  {
     date: "2026-12-26",
     version: "V1.0.0",
     title: "A clearer LumiLedger",
