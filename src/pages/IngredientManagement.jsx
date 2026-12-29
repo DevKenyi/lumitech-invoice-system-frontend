@@ -204,6 +204,12 @@ export default function IngredientManagement() {
   const [reportFoodCosting, setReportFoodCosting] = useState([]);
   const [reportsLoading, setReportsLoading] = useState(false);
 
+  // ── Danger Zone: fresh-start inventory reset ──
+  const [resetRequest, setResetRequest] = useState(null); // null = no pending request
+  const [showResetModal, setShowResetModal] = useState(false);
+  const [resetNote, setResetNote] = useState("");
+  const [requestingReset, setRequestingReset] = useState(false);
+
   const load = async () => {
     setLoading(true);
     try {
@@ -451,6 +457,28 @@ export default function IngredientManagement() {
     }).catch(() => notify("Failed to load reports.", "error"))
       .finally(() => setReportsLoading(false));
   }, [activeTab, reportRange]);
+
+  useEffect(() => {
+    if (activeTab !== "Reports") return;
+    api.get("/api/ingredients/reset-requests/mine")
+      .then(res => setResetRequest(res.data))
+      .catch(() => {});
+  }, [activeTab]);
+
+  const handleRequestReset = async () => {
+    setRequestingReset(true);
+    try {
+      const res = await api.post("/api/ingredients/reset-requests", { note: resetNote });
+      setResetRequest(res.data);
+      setShowResetModal(false);
+      setResetNote("");
+      notify("Fresh-start request sent — nothing changes until it's approved.");
+    } catch (e) {
+      notify(e.response?.data?.message || "Failed to send request", "error");
+    } finally {
+      setRequestingReset(false);
+    }
+  };
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 space-y-6">
@@ -840,6 +868,29 @@ export default function IngredientManagement() {
               </div>
             )}
           </div>
+
+          {/* Danger Zone */}
+          <div className="bg-rose-50 dark:bg-rose-900/10 border border-rose-200 dark:border-rose-800 rounded-2xl p-5">
+            <p className="text-sm font-semibold text-rose-700 dark:text-rose-400 mb-1 flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4" /> Danger Zone
+            </p>
+            <p className="text-xs text-rose-600 dark:text-rose-400/80 mb-4 leading-relaxed">
+              Starting fresh permanently deletes every stock movement and purchase record for this
+              business, and sets every ingredient's stock to zero. The ingredient list itself
+              (names, categories, suppliers) is kept. This can't be undone.
+            </p>
+            {resetRequest ? (
+              <div className="flex items-center gap-2 text-sm text-rose-700 dark:text-rose-300 bg-white dark:bg-slate-800 border border-rose-200 dark:border-rose-800 rounded-xl px-4 py-3">
+                <RefreshCw className="w-4 h-4 shrink-0" />
+                Fresh-start request sent — awaiting platform admin approval.
+              </div>
+            ) : (
+              <button onClick={() => setShowResetModal(true)}
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-rose-600 text-white rounded-xl font-semibold text-sm hover:bg-rose-700 transition">
+                <Trash className="w-4 h-4" /> Request Fresh Start
+              </button>
+            )}
+          </div>
         </div>
       )}
 
@@ -1182,6 +1233,47 @@ export default function IngredientManagement() {
                   className="flex-1 px-4 py-2.5 bg-rose-600 text-white rounded-xl text-sm font-semibold hover:bg-rose-700 disabled:opacity-60 transition flex items-center justify-center gap-2">
                   {savingWaste ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
                   Record Waste
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Request Fresh Start Modal */}
+      {showResetModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-full max-w-md">
+            <div className="flex items-center justify-between p-5 border-b border-slate-100 dark:border-slate-700">
+              <h2 className="font-bold text-slate-900 dark:text-white text-lg flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5 text-rose-600" /> Request Fresh Start
+              </h2>
+              <button onClick={() => setShowResetModal(false)} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">
+                <X className="w-5 h-5 text-slate-400" />
+              </button>
+            </div>
+            <div className="p-5 space-y-4">
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                This sends a request to LumiLedger to permanently wipe every ingredient's stock
+                level back to zero and delete all Movements and Purchases history for your
+                business. Your ingredient list itself is kept. <strong>Nothing happens until it's
+                approved</strong> — and once approved, it can't be undone.
+              </p>
+              <div>
+                <label className="block text-xs font-semibold text-slate-500 mb-1">Note for the approver (optional)</label>
+                <textarea value={resetNote} onChange={e => setResetNote(e.target.value)} rows={3}
+                  placeholder="e.g. Starting the new year with a clean count"
+                  className={inputCls} />
+              </div>
+              <div className="flex gap-3 pt-2">
+                <button onClick={() => setShowResetModal(false)}
+                  className="flex-1 px-4 py-2.5 border border-slate-200 dark:border-slate-600 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 transition">
+                  Cancel
+                </button>
+                <button onClick={handleRequestReset} disabled={requestingReset}
+                  className="flex-1 px-4 py-2.5 bg-rose-600 text-white rounded-xl text-sm font-semibold hover:bg-rose-700 disabled:opacity-60 transition flex items-center justify-center gap-2">
+                  {requestingReset ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
+                  Send Request
                 </button>
               </div>
             </div>

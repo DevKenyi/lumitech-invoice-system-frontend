@@ -703,6 +703,7 @@ const TABS = [
   { id: "tips",          label: "Tips",           icon: Lightbulb },
   { id: "conv-fees",     label: "Conv. Fees",     icon: DollarSign },
   { id: "fee-intel",     label: "Fee Intelligence", icon: TrendingUp },
+  { id: "inventory-resets", label: "Inventory Resets", icon: Trash2 },
 ];
 
 const FOLLOWUP_STATUS_LABEL = {
@@ -835,6 +836,11 @@ function SuperAdmin() {
   const [convFees, setConvFees]           = useState(null);
   const [convFeesLoaded, setConvFeesLoaded] = useState(false);
   const [convFeesLoading, setConvFeesLoading] = useState(false);
+
+  const [inventoryResets, setInventoryResets] = useState([]);
+  const [inventoryResetsLoaded, setInventoryResetsLoaded] = useState(false);
+  const [inventoryResetsLoading, setInventoryResetsLoading] = useState(false);
+  const [decidingResetId, setDecidingResetId] = useState(null);
   const [markingPaid, setMarkingPaid]     = useState(new Set());
   const [convFeeSearch, setConvFeeSearch] = useState("");
   const [convFeeDetail, setConvFeeDetail] = useState(null); // {orgId, orgName, date, orders, loading}
@@ -952,6 +958,13 @@ function SuperAdmin() {
         })
         .catch(() => showToast("Failed to load convenience fee data.", "error"))
         .finally(() => setConvFeesLoading(false));
+    }
+    if (tab === "inventory-resets" && !inventoryResetsLoaded) {
+      setInventoryResetsLoading(true);
+      api.get("/api/ingredients/reset-requests/pending")
+        .then(res => { setInventoryResets(res.data ?? []); setInventoryResetsLoaded(true); })
+        .catch(() => showToast("Failed to load inventory reset requests.", "error"))
+        .finally(() => setInventoryResetsLoading(false));
     }
     if (tab === "feedback" && !feedbackLoaded) {
       setFeedbackLoading(true);
@@ -1181,6 +1194,26 @@ function SuperAdmin() {
       showToast(`Expense/WhatsApp key for ${org.name} copied to clipboard — save it now, it won't be shown again.`);
     } catch (err) {
       showToast(err.response?.data?.message || "Failed to generate expense/WhatsApp key.", "error");
+    }
+  };
+
+  const doDecideInventoryReset = async (request, approve) => {
+    if (approve && !window.confirm(
+      `This permanently deletes ${request.movementCount} movements and ${request.receiptCount} receipts, ` +
+      `and zeroes ${request.ingredientCount} ingredients' stock for ${request.orgName}. This cannot be undone. Continue?`
+    )) return;
+    const note = window.prompt(approve ? "Note for this approval (optional):" : "Reason for rejecting (optional):") ?? undefined;
+    setDecidingResetId(request.id);
+    try {
+      await api.post(`/api/ingredients/reset-requests/${request.id}/${approve ? "approve" : "reject"}`, { note });
+      setInventoryResets(prev => prev.filter(r => r.id !== request.id));
+      showToast(approve
+        ? `Fresh start executed for ${request.orgName}.`
+        : `Fresh-start request for ${request.orgName} rejected.`);
+    } catch (err) {
+      showToast(err.response?.data?.message || "Failed to process the request.", "error");
+    } finally {
+      setDecidingResetId(null);
     }
   };
 
@@ -4603,6 +4636,61 @@ function SuperAdmin() {
               )}
             </div>
           </div>
+        </div>
+      )}
+
+      {tab === "inventory-resets" && (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">Inventory Reset Requests</h2>
+              <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                Restaurants requesting a fresh start — permanently wiping stock movement/purchase
+                history and zeroing ingredient stock. Nothing happens until you approve.
+              </p>
+            </div>
+            <button onClick={() => { setInventoryResetsLoaded(false); }}
+              className="p-2 rounded-xl border border-slate-200 dark:border-slate-600 text-slate-500 hover:text-blue-600">
+              <RefreshCw size={14} className={inventoryResetsLoading ? "animate-spin" : ""} />
+            </button>
+          </div>
+
+          {inventoryResetsLoading ? (
+            <div className="flex justify-center py-16"><Spinner /></div>
+          ) : inventoryResets.length === 0 ? (
+            <div className="text-center py-16 text-slate-400 text-sm">No pending fresh-start requests.</div>
+          ) : (
+            <div className="space-y-3">
+              {inventoryResets.map(r => (
+                <div key={r.id} className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl border border-slate-200 dark:border-slate-700 p-5">
+                  <div className="flex items-start justify-between gap-4 flex-wrap">
+                    <div>
+                      <p className="font-semibold text-slate-900 dark:text-white">{r.orgName}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">
+                        Requested by {r.requestedBy} · {new Date(r.createdAt).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" })}
+                      </p>
+                      {r.note && <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 italic">"{r.note}"</p>}
+                      <div className="flex flex-wrap gap-1.5 mt-2">
+                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 font-medium">{r.ingredientCount} ingredients</span>
+                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 font-medium">{r.movementCount} movements</span>
+                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 font-medium">{r.receiptCount} receipts</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button onClick={() => doDecideInventoryReset(r, false)} disabled={decidingResetId === r.id}
+                        className="px-3 py-1.5 text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-lg disabled:opacity-50 hover:bg-slate-200 dark:hover:bg-slate-600 transition">
+                        Reject
+                      </button>
+                      <button onClick={() => doDecideInventoryReset(r, true)} disabled={decidingResetId === r.id}
+                        className="px-3 py-1.5 text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white rounded-lg disabled:opacity-50 transition">
+                        {decidingResetId === r.id ? "Processing…" : "Approve & Wipe"}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
