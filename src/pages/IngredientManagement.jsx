@@ -459,11 +459,10 @@ export default function IngredientManagement() {
   }, [activeTab, reportRange]);
 
   useEffect(() => {
-    if (activeTab !== "Reports") return;
     api.get("/api/ingredients/reset-requests/mine")
       .then(res => setResetRequest(res.data))
       .catch(() => {});
-  }, [activeTab]);
+  }, []);
 
   const handleRequestReset = async () => {
     setRequestingReset(true);
@@ -534,6 +533,29 @@ export default function IngredientManagement() {
             {tab}
           </button>
         ))}
+      </div>
+
+      {/* Danger Zone */}
+      <div className="bg-rose-50 dark:bg-rose-900/10 border border-rose-200 dark:border-rose-800 rounded-2xl p-5">
+        <p className="text-sm font-semibold text-rose-700 dark:text-rose-400 mb-1 flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4" /> Danger Zone
+        </p>
+        <p className="text-xs text-rose-600 dark:text-rose-400/80 mb-4 leading-relaxed">
+          Starting fresh permanently deletes every stock movement and purchase record for this
+          business, and sets every ingredient's stock to zero. The ingredient list itself
+          (names, categories, suppliers) is kept. This can't be undone.
+        </p>
+        {resetRequest ? (
+          <div className="flex items-center gap-2 text-sm text-rose-700 dark:text-rose-300 bg-white dark:bg-slate-800 border border-rose-200 dark:border-rose-800 rounded-xl px-4 py-3">
+            <RefreshCw className="w-4 h-4 shrink-0" />
+            Fresh-start request sent — awaiting platform admin approval.
+          </div>
+        ) : (
+          <button onClick={() => setShowResetModal(true)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-rose-600 text-white rounded-xl font-semibold text-sm hover:bg-rose-700 transition">
+            <Trash className="w-4 h-4" /> Request Fresh Start
+          </button>
+        )}
       </div>
 
       {activeTab === "Ingredients" && (
@@ -866,29 +888,6 @@ export default function IngredientManagement() {
                   </tbody>
                 </table>
               </div>
-            )}
-          </div>
-
-          {/* Danger Zone */}
-          <div className="bg-rose-50 dark:bg-rose-900/10 border border-rose-200 dark:border-rose-800 rounded-2xl p-5">
-            <p className="text-sm font-semibold text-rose-700 dark:text-rose-400 mb-1 flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4" /> Danger Zone
-            </p>
-            <p className="text-xs text-rose-600 dark:text-rose-400/80 mb-4 leading-relaxed">
-              Starting fresh permanently deletes every stock movement and purchase record for this
-              business, and sets every ingredient's stock to zero. The ingredient list itself
-              (names, categories, suppliers) is kept. This can't be undone.
-            </p>
-            {resetRequest ? (
-              <div className="flex items-center gap-2 text-sm text-rose-700 dark:text-rose-300 bg-white dark:bg-slate-800 border border-rose-200 dark:border-rose-800 rounded-xl px-4 py-3">
-                <RefreshCw className="w-4 h-4 shrink-0" />
-                Fresh-start request sent — awaiting platform admin approval.
-              </div>
-            ) : (
-              <button onClick={() => setShowResetModal(true)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-rose-600 text-white rounded-xl font-semibold text-sm hover:bg-rose-700 transition">
-                <Trash className="w-4 h-4" /> Request Fresh Start
-              </button>
             )}
           </div>
         </div>
