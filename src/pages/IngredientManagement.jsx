@@ -210,6 +210,11 @@ export default function IngredientManagement() {
   const [resetNote, setResetNote] = useState("");
   const [requestingReset, setRequestingReset] = useState(false);
 
+  // ── Bulk permanent delete (select-all + delete, distinct from the soft "Remove" above) ──
+  const [selectedIds, setSelectedIds] = useState(new Set());
+  const [showBulkDeleteWarning, setShowBulkDeleteWarning] = useState(false);
+  const [bulkDeleting, setBulkDeleting] = useState(false);
+
   const load = async () => {
     setLoading(true);
     try {
@@ -285,6 +290,32 @@ export default function IngredientManagement() {
         load();
       } catch { notify("Failed to remove ingredient", "error"); }
     });
+  };
+
+  const toggleSelect = (id) => {
+    setSelectedIds(prev => {
+      const next = new Set(prev);
+      next.has(id) ? next.delete(id) : next.add(id);
+      return next;
+    });
+  };
+
+  const toggleSelectAll = () => {
+    setSelectedIds(prev =>
+      prev.size === filtered.length ? new Set() : new Set(filtered.map(i => i.id)));
+  };
+
+  const handleBulkDelete = async () => {
+    setBulkDeleting(true);
+    try {
+      await api.delete("/api/ingredients/bulk", { data: { ids: Array.from(selectedIds) } });
+      notify(`${selectedIds.size} ingredient${selectedIds.size > 1 ? "s" : ""} permanently deleted`);
+      setSelectedIds(new Set());
+      setShowBulkDeleteWarning(false);
+      load();
+    } catch (e) {
+      notify(e.response?.data?.message || "Failed to delete ingredients", "error");
+    } finally { setBulkDeleting(false); }
   };
 
   const openAdjust = (i) => {
@@ -499,6 +530,12 @@ export default function IngredientManagement() {
           </button>
           {activeTab === "Ingredients" && (
             <>
+              {selectedIds.size > 0 && (
+                <button onClick={() => setShowBulkDeleteWarning(true)}
+                  className="inline-flex items-center gap-2 px-3 py-2 bg-rose-600 text-white rounded-xl font-semibold text-sm hover:bg-rose-700 transition">
+                  <Trash2 className="w-4 h-4" /> Delete {selectedIds.size} selected
+                </button>
+              )}
               <button onClick={openRecordWaste}
                 className="inline-flex items-center gap-2 px-3 py-2 bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-700 rounded-xl font-semibold text-sm hover:bg-rose-100 dark:hover:bg-rose-900/30 transition">
                 <TrendingDown className="w-4 h-4" /> Record Waste
@@ -593,6 +630,12 @@ export default function IngredientManagement() {
               <table className="w-full text-sm">
                 <thead className="bg-slate-50 dark:bg-slate-800 text-slate-500 text-xs uppercase tracking-wide">
                   <tr>
+                    <th className="px-4 py-3 text-left w-8">
+                      <input type="checkbox"
+                        className="w-4 h-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500 cursor-pointer"
+                        checked={filtered.length > 0 && selectedIds.size === filtered.length}
+                        onChange={toggleSelectAll} />
+                    </th>
                     {["Ingredient", "Category", "Stock", "Low Stock At", "Supplier", ""].map(h => (
                       <th key={h} className="px-4 py-3 text-left font-semibold">{h}</th>
                     ))}
@@ -601,6 +644,12 @@ export default function IngredientManagement() {
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-700">
                   {filtered.map(i => (
                     <tr key={i.id} className={`hover:bg-slate-50 dark:hover:bg-slate-800/50 transition ${!i.active ? "opacity-50" : ""}`}>
+                      <td className="px-4 py-3">
+                        <input type="checkbox"
+                          className="w-4 h-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500 cursor-pointer"
+                          checked={selectedIds.has(i.id)}
+                          onChange={() => toggleSelect(i.id)} />
+                      </td>
                       <td className="px-4 py-3">
                         <p className="font-semibold text-slate-800 dark:text-white">{i.name}</p>
                         {!i.active && <span className="text-[10px] text-slate-400 font-semibold uppercase">Inactive</span>}
@@ -1275,6 +1324,57 @@ export default function IngredientManagement() {
                   Send Request
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Bulk Permanent Delete Warning Modal */}
+      {showBulkDeleteWarning && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-rose-200 dark:border-rose-800 w-full max-w-md p-6">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2.5 bg-rose-100 dark:bg-rose-900/40 rounded-xl">
+                <AlertTriangle className="w-6 h-6 text-rose-600 dark:text-rose-400" />
+              </div>
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">Permanent Deletion Warning</h2>
+            </div>
+
+            <div className="bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 rounded-xl p-4 mb-5">
+              <p className="text-sm font-semibold text-rose-700 dark:text-rose-400 mb-1">
+                You are about to permanently delete {selectedIds.size} ingredient{selectedIds.size > 1 ? "s" : ""}.
+              </p>
+              <p className="text-sm text-rose-600 dark:text-rose-400">
+                This removes them from the catalog entirely — not just marks them inactive — and
+                wipes their stock-movement and purchase-receipt history. Any recipe using one of
+                these ingredients will silently lose that line.
+                <strong className="block mt-1">This action cannot be undone.</strong>
+              </p>
+            </div>
+
+            <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
+              Are you absolutely sure you want to continue? There is no way to recover deleted ingredients.
+            </p>
+
+            <div className="flex items-center gap-3 justify-end">
+              <button
+                onClick={() => setShowBulkDeleteWarning(false)}
+                disabled={bulkDeleting}
+                className="px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleBulkDelete}
+                disabled={bulkDeleting}
+                className="flex items-center gap-2 px-5 py-2 text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white rounded-lg transition disabled:opacity-60"
+              >
+                {bulkDeleting ? (
+                  <><span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" /> Deleting…</>
+                ) : (
+                  <><Trash2 className="w-4 h-4" /> Yes, delete permanently</>
+                )}
+              </button>
             </div>
           </div>
         </div>
